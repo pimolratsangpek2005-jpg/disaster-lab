@@ -1,0 +1,10431 @@
+ตัวหนึ่ง
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DISASTER LAB 3.2 — ภารกิจนักวิเคราะห์ภัยพิบัติ</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+:root{
+  --bg:#041218;
+  --panel:#08232d;
+  --panel2:#0d3440;
+  --cyan:#63e7ff;
+  --blue:#35bdf2;
+  --yellow:#ffd85a;
+  --green:#50e0a0;
+  --orange:#ffad4c;
+  --red:#ff6675;
+  --white:#effcff;
+  --muted:#91b4bf;
+  --line:#1b5c70;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  font-family:Tahoma,"Noto Sans Thai",sans-serif;
+  color:var(--white);
+  background:
+    radial-gradient(circle at 50% -10%,#1d687d 0,#0c3541 28%,#04171d 68%,#02090d 100%);
+  overflow-x:hidden;
+}
+
+button,
+input,
+select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+}
+
+button:active{
+  transform:translateY(0);
+}
+
+button:disabled{
+  cursor:not-allowed;
+  opacity:.65;
+  transform:none;
+}
+
+.app{
+  width:min(1500px,96%);
+  margin:auto;
+  padding:14px 0 50px;
+}
+
+.screen{
+  display:none;
+  min-height:calc(100vh - 60px);
+}
+
+.screen.active{
+  display:block;
+}
+
+.topbar{
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.brand{
+  color:var(--cyan);
+  font-size:18px;
+  font-weight:1000;
+  letter-spacing:3px;
+}
+
+.nav-btn{
+  padding:9px 15px;
+  border:1px solid #255b6c;
+  border-radius:10px;
+  color:#e2f6fa;
+  background:#071b24;
+}
+
+/* =====================================================
+START
+===================================================== */
+
+.start-screen.active{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.start-card{
+  position:relative;
+  width:min(1100px,100%);
+  min-height:700px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:45px 25px;
+  border:1px solid rgba(99,231,255,.45);
+  border-radius:38px;
+  background:
+    linear-gradient(180deg,rgba(10,54,68,.98),rgba(3,18,24,.99));
+  box-shadow:0 35px 100px rgba(0,0,0,.55);
+}
+
+.start-card:before{
+  content:"";
+  position:absolute;
+  left:-5%;
+  right:-5%;
+  bottom:-40px;
+  height:260px;
+  background:
+    linear-gradient(
+      165deg,
+      transparent 0 16%,
+      #4f7747 17% 45%,
+      #315a3b 46% 100%
+    );
+  clip-path:
+    polygon(
+      0 55%,
+      18% 35%,
+      32% 48%,
+      52% 20%,
+      72% 42%,
+      88% 24%,
+      100% 38%,
+      100% 100%,
+      0 100%
+    );
+}
+
+.start-card:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(
+      circle at 50% 28%,
+      rgba(99,231,255,.15),
+      transparent 45%
+    );
+}
+
+.start-card>*{
+  position:relative;
+  z-index:2;
+}
+
+.start-lab{
+  width:130px;
+  height:130px;
+  display:grid;
+  place-items:center;
+  border-radius:35px;
+  font-size:68px;
+  background:linear-gradient(145deg,#1a6376,#071c25);
+  border:1px solid #42aec5;
+  box-shadow:0 0 75px rgba(99,231,255,.28);
+}
+
+.start-card h1{
+  margin-top:22px;
+  font-size:clamp(40px,8vw,84px);
+  letter-spacing:5px;
+  text-shadow:0 0 30px rgba(99,231,255,.6);
+}
+
+.start-card h2{
+  margin-top:7px;
+  color:var(--yellow);
+  font-size:clamp(18px,3vw,29px);
+}
+
+.start-card p{
+  max-width:760px;
+  margin:18px auto 30px;
+  color:#c5e1e7;
+  line-height:1.9;
+  font-size:14px;
+}
+
+.start-features{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:25px;
+}
+
+.start-feature{
+  padding:8px 12px;
+  border:1px solid #236277;
+  border-radius:20px;
+  background:#082936;
+  color:#b9eaf2;
+  font-size:11px;
+}
+
+.start-button{
+  padding:16px 75px;
+  border:0;
+  border-radius:15px;
+  color:#071820;
+  font-size:19px;
+  font-weight:1000;
+  background:linear-gradient(135deg,#ffe56a,#ff9926);
+  box-shadow:0 15px 40px rgba(255,169,45,.28);
+}
+
+/* =====================================================
+MAP
+===================================================== */
+
+.select-header,
+.lab-header{
+  text-align:center;
+  border:1px solid #267d98;
+  border-radius:24px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(5,34,46,.98),
+      rgba(9,63,80,.98)
+    );
+}
+
+.select-header{
+  padding:30px 15px;
+  margin-bottom:18px;
+}
+
+.select-header h1{
+  font-size:clamp(34px,5vw,54px);
+}
+
+.select-header h2{
+  margin-top:5px;
+  color:var(--yellow);
+  font-size:20px;
+}
+
+.select-header p{
+  margin-top:8px;
+  color:#b7d7df;
+  font-size:13px;
+}
+
+.progress-overview{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:8px;
+  margin-bottom:18px;
+}
+
+.progress-node{
+  padding:10px 5px;
+  text-align:center;
+  border:1px solid #17495c;
+  border-radius:10px;
+  background:#061a24;
+  color:#7098a4;
+  font-size:10px;
+}
+
+.progress-node.done{
+  color:#9effca;
+  border-color:#2c9874;
+  background:rgba(50,224,160,.08);
+}
+
+.lab-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.lab-card{
+  min-height:330px;
+  padding:21px;
+  overflow:hidden;
+  border:1px solid #1a566a;
+  border-radius:22px;
+  background:
+    linear-gradient(
+      145deg,
+      #0a2b38,
+      #061920
+    );
+  box-shadow:0 12px 35px rgba(0,0,0,.18);
+  transition:.25s;
+}
+
+.lab-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--cyan);
+  box-shadow:
+    0 18px 45px rgba(0,0,0,.28),
+    0 0 25px rgba(99,231,255,.08);
+}
+
+.lab-number{
+  color:#82aeb9;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.card-icon{
+  margin:14px 0 9px;
+  font-size:52px;
+}
+
+.lab-card h3{
+  margin-bottom:8px;
+  font-size:21px;
+}
+
+.lab-card p{
+  min-height:70px;
+  color:#a9cbd3;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.tag{
+  display:inline-block;
+  margin-top:9px;
+  padding:6px 9px;
+  border:1px solid #24596d;
+  border-radius:8px;
+  color:#72ddf8;
+  background:#092938;
+  font-size:10px;
+}
+
+.enter-btn{
+  width:100%;
+  margin-top:16px;
+  padding:11px;
+  border:0;
+  border-radius:11px;
+  color:#071922;
+  font-weight:1000;
+  background:linear-gradient(135deg,#ffdd55,#ff981e);
+}
+
+/* =====================================================
+LAB HEADER
+===================================================== */
+
+.lab-header{
+  padding:23px 15px;
+  margin-bottom:14px;
+}
+
+.lab-header-icon{
+  font-size:52px;
+}
+
+.lab-header h1{
+  margin-top:4px;
+  font-size:clamp(28px,5vw,45px);
+}
+
+.lab-header p{
+  margin-top:5px;
+  color:var(--yellow);
+  font-size:15px;
+}
+
+.mission-box{
+  padding:15px 18px;
+  margin-bottom:14px;
+  border:1px solid #185a72;
+  border-radius:14px;
+  background:#061a25;
+}
+
+.mission-title{
+  color:var(--yellow);
+  font-weight:1000;
+  margin-bottom:4px;
+}
+
+.mission-text{
+  color:#c5e0e7;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.lab-layout{
+  display:grid;
+  grid-template-columns:300px minmax(480px,1fr) 330px;
+  gap:14px;
+  align-items:start;
+}
+
+.panel{
+  padding:16px;
+  border:1px solid #18576e;
+  border-radius:19px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(7,30,42,.98),
+      rgba(3,17,24,.98)
+    );
+  box-shadow:0 10px 35px rgba(0,0,0,.16);
+}
+
+.panel-title{
+  padding-bottom:11px;
+  margin-bottom:16px;
+  border-bottom:1px solid #18485a;
+  color:var(--cyan);
+  font-size:16px;
+  font-weight:1000;
+}
+
+/* =====================================================
+HYPOTHESIS
+===================================================== */
+
+.hypothesis{
+  padding:13px;
+  margin-bottom:16px;
+  border:1px solid rgba(255,216,90,.35);
+  border-radius:14px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(66,54,19,.55),
+      rgba(7,27,35,.95)
+    );
+}
+
+.hypothesis-title{
+  color:var(--yellow);
+  font-weight:1000;
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.hypothesis-question{
+  color:#d8edf1;
+  font-size:12px;
+  line-height:1.7;
+  margin-bottom:10px;
+}
+
+.hypothesis-options{
+  display:grid;
+  gap:7px;
+}
+
+.hypothesis-option{
+  width:100%;
+  padding:9px;
+  text-align:left;
+  border:1px solid #315767;
+  border-radius:9px;
+  color:#cde5e9;
+  background:#071d26;
+  font-size:11px;
+}
+
+.hypothesis-option.selected{
+  color:#071820;
+  border-color:var(--yellow);
+  background:var(--yellow);
+  font-weight:1000;
+}
+
+.hypothesis-result{
+  display:none;
+  margin-top:10px;
+  padding:9px;
+  border-radius:9px;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.hypothesis-result.show{
+  display:block;
+}
+
+.hypothesis-result.correct{
+  color:#baffdc;
+  background:rgba(82,223,160,.12);
+  border:1px solid rgba(82,223,160,.4);
+}
+
+.hypothesis-result.wrong{
+  color:#ffd0d4;
+  background:rgba(255,101,114,.1);
+  border:1px solid rgba(255,101,114,.35);
+}
+
+/* =====================================================
+CONTROLS
+===================================================== */
+
+.control{
+  margin-bottom:17px;
+}
+
+.control-head{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:7px;
+}
+
+.control-name{
+  font-size:13px;
+  font-weight:bold;
+}
+
+.control-value{
+  color:var(--yellow);
+  font-weight:1000;
+  white-space:nowrap;
+}
+
+.control-hint{
+  margin-top:4px;
+  color:#799ba6;
+  font-size:10.5px;
+  line-height:1.45;
+}
+
+input[type=range]{
+  width:100%;
+  accent-color:#4adfff;
+}
+
+select{
+  width:100%;
+  padding:10px;
+  border:1px solid #196985;
+  border-radius:9px;
+  color:white;
+  background:#061721;
+  outline:none;
+}
+
+.primary-btn,
+.secondary-btn,
+.compare-btn{
+  width:100%;
+  border-radius:12px;
+  font-weight:1000;
+}
+
+.primary-btn{
+  padding:13px;
+  border:0;
+  color:#071922;
+  font-size:16px;
+  background:linear-gradient(135deg,#ffdf51,#ff971d);
+}
+
+.primary-btn.active{
+  color:white;
+  background:linear-gradient(135deg,#32d99a,#087e5c);
+}
+
+.secondary-btn{
+  margin-top:8px;
+  padding:10px;
+  border:1px solid #28596b;
+  color:#d9f1f5;
+  background:#071b28;
+}
+
+.compare-btn{
+  display:none;
+  margin-top:8px;
+  padding:11px;
+  border:1px solid #32b9d7;
+  color:#dffaff;
+  background:#083545;
+}
+
+.compare-btn.show{
+  display:block;
+}
+
+.info-box{
+  padding:10px;
+  margin-bottom:10px;
+  border:1px solid #194b60;
+  border-radius:10px;
+  background:#061a27;
+}
+
+.info-box h3{
+  margin-bottom:6px;
+  color:var(--yellow);
+  font-size:13px;
+}
+
+.info-box p{
+  color:#c5dfe6;
+  font-size:12px;
+  line-height:1.7;
+}
+
+/* =====================================================
+REALISTIC SCENE BASE
+===================================================== */
+
+.scene{
+  position:relative;
+  height:520px;
+  overflow:hidden;
+  border:2px solid #267e9e;
+  border-radius:17px;
+  background:#79b1bc;
+  box-shadow:
+    inset 0 0 50px rgba(0,0,0,.15),
+    0 15px 40px rgba(0,0,0,.22);
+}
+
+/* subtle atmosphere */
+.scene:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:200;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.04),
+      transparent 30%,
+      rgba(0,0,0,.08)
+    );
+}
+
+/* =====================================================
+SKY
+===================================================== */
+
+.sky{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      180deg,
+      #43849b 0%,
+      #91cbd0 48%,
+      #a8c87b 49%,
+      #4c7647 100%
+    );
+  transition:filter 1s;
+}
+
+.sun{
+  position:absolute;
+  top:34px;
+  right:42px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#ffe88f;
+  box-shadow:0 0 35px rgba(255,226,120,.6);
+  z-index:3;
+}
+
+/* =====================================================
+CLOUD
+===================================================== */
+
+.cloud{
+  position:absolute;
+  z-index:8;
+  width:100px;
+  height:30px;
+  border-radius:50px;
+  background:rgba(255,255,255,.82);
+  box-shadow:0 4px 14px rgba(0,0,0,.08);
+}
+
+.cloud:before,
+.cloud:after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,.85);
+}
+
+.cloud:before{
+  width:45px;
+  height:45px;
+  left:15px;
+  bottom:7px;
+}
+
+.cloud:after{
+  width:52px;
+  height:52px;
+  left:43px;
+  bottom:4px;
+}
+
+.cloud.c1{
+  left:45px;
+  top:58px;
+}
+
+.cloud.c2{
+  left:275px;
+  top:95px;
+  transform:scale(.65);
+  opacity:.65;
+}
+
+/* =====================================================
+FLOOD SCENE
+===================================================== */
+
+.rain-layer{
+  position:absolute;
+  inset:0;
+  z-index:50;
+  pointer-events:none;
+  opacity:0;
+  transition:.6s;
+}
+
+.rain-drop{
+  position:absolute;
+  top:-50px;
+  width:2px;
+  height:20px;
+  border-radius:5px;
+  background:
+    linear-gradient(
+      180deg,
+      transparent,
+      rgba(230,250,255,.95)
+    );
+  transform:rotate(14deg);
+  animation:rain linear infinite;
+}
+
+@keyframes rain{
+  from{
+    transform:translate3d(0,-50px,0) rotate(14deg);
+  }
+  to{
+    transform:translate3d(-100px,570px,0) rotate(14deg);
+  }
+}
+
+.rain-darken{
+  position:absolute;
+  inset:0;
+  z-index:49;
+  pointer-events:none;
+  opacity:0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7,28,45,.6),
+      transparent 58%
+    );
+}
+
+.flood-hill{
+  position:absolute;
+  left:-8%;
+  bottom:22%;
+  width:72%;
+  height:55%;
+  z-index:6;
+  background:
+    linear-gradient(
+      145deg,
+      #71965b,
+      #3e633e
+    );
+  clip-path:
+    polygon(
+      0 100%,
+      0 65%,
+      16% 48%,
+      32% 57%,
+      48% 25%,
+      62% 44%,
+      76% 15%,
+      100% 43%,
+      100% 100%
+    );
+}
+
+.flood-ground{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:25%;
+  z-index:15;
+  background:
+    linear-gradient(
+      180deg,
+      #557c45,
+      #345b39
+    );
+}
+
+.flood-road{
+  position:absolute;
+  left:30%;
+  bottom:0;
+  width:45%;
+  height:22%;
+  z-index:18;
+  background:
+    linear-gradient(
+      90deg,
+      #55585a,
+      #73716c,
+      #4e5051
+    );
+  clip-path:
+    polygon(
+      30% 0,
+      70% 0,
+      100% 100%,
+      0 100%
+    );
+}
+
+.flood-road:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:5px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #f3d76c 0,
+      #f3d76c 20px,
+      transparent 20px,
+      transparent 36px
+    );
+  transform:translateX(-50%);
+}
+
+.tree{
+  position:absolute;
+  z-index:22;
+  width:25px;
+  height:70px;
+  background:
+    linear-gradient(
+      90deg,
+      #553e28,
+      #765232
+    );
+  border-radius:6px;
+  transition:.8s;
+}
+
+.tree:before{
+  content:"";
+  position:absolute;
+  left:-28px;
+  top:-42px;
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #8ebc55,
+      #4f863f 58%,
+      #315d37
+    );
+  box-shadow:
+    inset -7px -8px 15px rgba(0,0,0,.18);
+}
+
+.tree.t1{
+  left:12%;
+  bottom:18%;
+}
+
+.tree.t2{
+  left:23%;
+  bottom:20%;
+}
+
+.tree.t3{
+  right:12%;
+  bottom:17%;
+  transform:scale(.8);
+}
+
+.house{
+  position:absolute;
+  right:16%;
+  bottom:20%;
+  z-index:30;
+  width:82px;
+  height:68px;
+  border:3px solid #59402d;
+  background:
+    linear-gradient(
+      90deg,
+      #ead8b4,
+      #d8bd91
+    );
+  transition:
+    transform 1s,
+    filter 1s;
+  box-shadow:
+    7px 8px 12px rgba(0,0,0,.22);
+}
+
+.house:before{
+  content:"";
+  position:absolute;
+  left:-12px;
+  top:-42px;
+  border-left:53px solid transparent;
+  border-right:53px solid transparent;
+  border-bottom:43px solid #9d463c;
+  filter:drop-shadow(0 3px 2px rgba(0,0,0,.2));
+}
+
+.house:after{
+  content:"";
+  position:absolute;
+  left:31px;
+  bottom:0;
+  width:20px;
+  height:37px;
+  background:#65472f;
+}
+
+.window{
+  position:absolute;
+  top:20px;
+  width:17px;
+  height:18px;
+  background:#71cce0;
+  border:2px solid #4a5557;
+}
+
+.window.w1{
+  left:9px;
+}
+
+.window.w2{
+  right:9px;
+}
+
+.water{
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:0;
+  z-index:35;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(76,213,235,.84),
+      rgba(7,87,148,.98)
+    );
+  box-shadow:
+    inset 0 7px 0 rgba(225,252,255,.6),
+    inset 0 15px 25px rgba(0,0,0,.08);
+  transition:height 1.5s ease;
+}
+
+.water:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:7px;
+  height:18px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 22px,
+      rgba(255,255,255,.38) 23px,
+      transparent 28px
+    );
+  animation:waterMove 1.5s linear infinite;
+}
+
+@keyframes waterMove{
+  from{
+    transform:translateX(0);
+  }
+  to{
+    transform:translateX(45px);
+  }
+}
+
+/* =====================================================
+COAST
+===================================================== */
+
+.coast-sea{
+  position:absolute;
+  right:0;
+  bottom:0;
+  width:67%;
+  height:61%;
+  z-index:8;
+  background:
+    linear-gradient(
+      180deg,
+      #3bb5ce,
+      #0878a5 45%,
+      #07547c
+    );
+  border-radius:55% 0 0 0;
+  transition:
+    height 1s,
+    filter 1s;
+}
+
+.coast-sand{
+  position:absolute;
+  left:0;
+  bottom:22%;
+  width:57%;
+  height:15%;
+  z-index:12;
+  background:
+    linear-gradient(
+      #d7bf83,
+      #b3945d
+    );
+  transform:skewY(-5deg);
+  transition:width 1.2s;
+}
+
+.coast-cliff{
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:42%;
+  height:43%;
+  z-index:16;
+  background:
+    linear-gradient(
+      145deg,
+      #9c754f,
+      #543a29
+    );
+  clip-path:
+    polygon(
+      0 25%,
+      25% 8%,
+      50% 20%,
+      75% 10%,
+      100% 25%,
+      100% 100%,
+      0 100%
+    );
+  transition:
+    width 1.3s,
+    transform 1.3s;
+}
+
+.wave{
+  position:absolute;
+  right:-35%;
+  bottom:29%;
+  width:72%;
+  height:32%;
+  z-index:24;
+  border-radius:55% 0 0 55%;
+  background:
+    linear-gradient(
+      145deg,
+      #9cf6fb,
+      #29b9dc 48%,
+      #0877a5
+    );
+  opacity:.35;
+  transform:translateX(0) scale(.7);
+  transition:
+    transform 1s,
+    opacity 1s;
+  box-shadow:
+    0 15px 35px rgba(0,80,120,.18);
+}
+
+.wave:after{
+  content:"";
+  position:absolute;
+  left:5%;
+  top:13%;
+  width:65%;
+  height:14px;
+  border-radius:50%;
+  border-top:5px solid rgba(255,255,255,.75);
+}
+
+.wave-lines{
+  position:absolute;
+  right:0;
+  bottom:28%;
+  width:67%;
+  height:25%;
+  z-index:28;
+  opacity:.4;
+  background:
+    repeating-linear-gradient(
+      175deg,
+      transparent 0,
+      transparent 16px,
+      rgba(255,255,255,.58) 17px,
+      transparent 22px
+    );
+}
+
+/* =====================================================
+LANDSLIDE
+===================================================== */
+
+.landslide-mountain{
+  position:absolute;
+  left:-3%;
+  bottom:0;
+  width:82%;
+  height:78%;
+  z-index:8;
+  background:
+    linear-gradient(
+      145deg,
+      #759b5d,
+      #3f633e
+    );
+  clip-path:
+    polygon(
+      0 100%,
+      0 68%,
+      18% 55%,
+      35% 40%,
+      55% 28%,
+      72% 17%,
+      100% 0,
+      100% 100%
+    );
+}
+
+.slide-soil{
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:24%;
+  z-index:12;
+  background:
+    linear-gradient(
+      #775339,
+      #432e22
+    );
+}
+
+.slide-mass{
+  position:absolute;
+  left:42%;
+  bottom:24%;
+  width:190px;
+  height:100px;
+  z-index:25;
+  background:
+    linear-gradient(
+      145deg,
+      #9b6d43,
+      #543622
+    );
+  clip-path:
+    polygon(
+      0 20%,
+      65% 0,
+      100% 25%,
+      82% 100%,
+      20% 85%
+    );
+  transform:
+    translate(0,0)
+    rotate(0);
+  opacity:.2;
+  transition:
+    transform 1.8s,
+    opacity 1s;
+}
+
+.crack{
+  position:absolute;
+  z-index:28;
+  width:4px;
+  height:100px;
+  background:#241711;
+  opacity:0;
+  transition:.6s;
+}
+
+.crack.c1{
+  left:39%;
+  top:25%;
+  transform:rotate(24deg);
+}
+
+.crack.c2{
+  left:51%;
+  top:35%;
+  transform:rotate(-20deg);
+}
+
+/* =====================================================
+QUAKE
+===================================================== */
+
+.quake-ground{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:30%;
+  z-index:8;
+  background:
+    linear-gradient(
+      #668b50,
+      #3d613b
+    );
+}
+
+.quake-road{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:20%;
+  height:30px;
+  z-index:12;
+  background:#55595a;
+  transform:skewY(-2deg);
+}
+
+.quake-crack{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:29%;
+  height:5px;
+  z-index:30;
+  background:#34231c;
+  transform:
+    rotate(-2deg)
+    scaleX(0);
+  transform-origin:left;
+  opacity:0;
+  transition:
+    transform 1s,
+    opacity 1s;
+}
+
+.city{
+  position:absolute;
+  bottom:28%;
+  z-index:20;
+  width:65px;
+  background:
+    linear-gradient(
+      #c9d3d3,
+      #718184
+    );
+  border:2px solid #465356;
+  transition:
+    transform .12s,
+    filter .8s;
+  box-shadow:
+    7px 7px 10px rgba(0,0,0,.2);
+}
+
+.city.c1{
+  left:13%;
+  height:105px;
+}
+
+.city.c2{
+  left:27%;
+  height:145px;
+}
+
+.city.c3{
+  right:18%;
+  height:120px;
+}
+
+.city:before{
+  content:"";
+  position:absolute;
+  inset:12px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #7fd1df 0,
+      #7fd1df 12px,
+      transparent 12px,
+      transparent 22px
+    );
+}
+
+.city.damage{
+  filter:
+    brightness(.65)
+    sepia(.3);
+}
+
+/* =====================================================
+TSUNAMI
+===================================================== */
+
+.tsunami-sea{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      180deg,
+      #338eaa 0,
+      #09668f 60%,
+      #4d7645 61%,
+      #345b38 100%
+    );
+}
+
+.tsunami-wave{
+  position:absolute;
+  right:-15%;
+  bottom:13%;
+  width:78%;
+  height:72%;
+  z-index:25;
+  border-radius:65% 0 0 45%;
+  background:
+    linear-gradient(
+      145deg,
+      #b7fbff,
+      #27bddd 40%,
+      #075c94
+    );
+  transform:translateX(72%);
+  transition:
+    transform 2s cubic-bezier(.2,.7,.2,1),
+    height 1s,
+    width 1s;
+  box-shadow:
+    -20px 20px 40px rgba(0,70,120,.25);
+}
+
+.tsunami-wave:after{
+  content:"";
+  position:absolute;
+  left:5%;
+  top:10%;
+  width:65%;
+  height:30px;
+  border-radius:50%;
+  border-top:9px solid rgba(255,255,255,.85);
+}
+
+.tsunami-foam{
+  position:absolute;
+  right:8%;
+  bottom:44%;
+  width:45%;
+  height:30px;
+  z-index:30;
+  border-radius:50%;
+  background:rgba(235,255,255,.75);
+  filter:blur(4px);
+  opacity:.5;
+}
+
+/* =====================================================
+METRICS
+===================================================== */
+
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:10px;
+}
+
+.metric{
+  padding:10px 5px;
+  text-align:center;
+  border:1px solid #1b536a;
+  border-radius:10px;
+  background:#061a27;
+}
+
+.metric small{
+  display:block;
+  color:#83aab7;
+  font-size:10px;
+}
+
+.metric strong{
+  display:block;
+  margin-top:4px;
+  color:var(--cyan);
+  font-size:20px;
+}
+
+/* =====================================================
+RESULT
+===================================================== */
+
+.risk{
+  padding:14px;
+  margin-bottom:10px;
+  text-align:center;
+  border:2px solid;
+  border-radius:14px;
+}
+
+.risk-title{
+  color:#9dbbc6;
+  font-size:11px;
+}
+
+.risk-number{
+  margin:2px 0;
+  font-size:36px;
+  font-weight:1000;
+}
+
+.risk-name{
+  font-size:17px;
+  font-weight:bold;
+}
+
+.low{
+  border-color:var(--green);
+  background:rgba(53,223,135,.07);
+}
+
+.medium{
+  border-color:var(--yellow);
+  background:rgba(255,212,71,.07);
+}
+
+.high{
+  border-color:var(--orange);
+  background:rgba(255,157,53,.08);
+}
+
+.critical{
+  border-color:var(--red);
+  background:rgba(255,70,88,.1);
+}
+
+.bar-box{
+  padding:10px;
+  margin-bottom:10px;
+  border:1px solid #194b60;
+  border-radius:10px;
+  background:#061a27;
+}
+
+.bar-title{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:6px;
+  color:#94b7c2;
+  font-size:10px;
+}
+
+.bar{
+  width:100%;
+  height:8px;
+  overflow:hidden;
+  border-radius:20px;
+  background:#0d2b3c;
+}
+
+.bar-fill{
+  width:0;
+  height:100%;
+  border-radius:20px;
+  background:
+    linear-gradient(
+      90deg,
+      #29d98b,
+      #ffd33d,
+      #ff9b32,
+      #ff4054
+    );
+  transition:.7s;
+}
+
+/* =====================================================
+AREAS
+===================================================== */
+
+.area-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.area{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px;
+  border:1px solid #19485d;
+  border-radius:8px;
+  background:#071b2b;
+  font-size:11.5px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+}
+
+.area.watch .dot{
+  background:var(--yellow);
+}
+
+.area.affected .dot{
+  background:var(--orange);
+}
+
+.area.danger .dot{
+  background:var(--red);
+}
+
+/* =====================================================
+HISTORY
+===================================================== */
+
+.history-box{
+  margin-top:10px;
+  padding:10px;
+  border:1px solid #194b60;
+  border-radius:10px;
+  background:#061a27;
+}
+
+.history-title{
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.history-row{
+  display:grid;
+  grid-template-columns:36px 1fr;
+  gap:8px;
+  align-items:start;
+  padding:8px 0;
+  border-bottom:1px solid #123848;
+  font-size:9px;
+  color:#a7c9d1;
+}
+
+.history-row:last-child{
+  border-bottom:0;
+}
+
+.history-badge{
+  color:#071820;
+  background:var(--yellow);
+  border-radius:5px;
+  padding:4px;
+  text-align:center;
+  font-weight:bold;
+}
+
+/* =====================================================
+COMPARE
+===================================================== */
+
+.compare-panel{
+  display:none;
+  margin-top:14px;
+  padding:16px;
+  border:1px solid #2a8da6;
+  border-radius:17px;
+  background:
+    linear-gradient(
+      145deg,
+      #092d39,
+      #061a23
+    );
+}
+
+.compare-panel.show{
+  display:block;
+}
+
+.compare-title{
+  color:var(--yellow);
+  font-size:15px;
+  font-weight:1000;
+  margin-bottom:12px;
+}
+
+.compare-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.compare-card{
+  padding:12px;
+  border:1px solid #1c5367;
+  border-radius:10px;
+  background:#061a27;
+}
+
+.compare-card h4{
+  color:var(--cyan);
+  margin-bottom:8px;
+}
+
+.compare-card p{
+  color:#bcdbe2;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.compare-result{
+  margin-top:10px;
+  padding:12px;
+  border-radius:10px;
+  background:rgba(82,223,160,.08);
+  border:1px solid rgba(82,223,160,.3);
+  color:#c7ffe5;
+  font-size:12px;
+  line-height:1.7;
+}
+
+/* =====================================================
+EVIDENCE
+===================================================== */
+
+.evidence-panel{
+  margin-top:14px;
+  padding:16px;
+  border:1px solid #2a8da6;
+  border-radius:17px;
+  background:
+    linear-gradient(
+      145deg,
+      #092d39,
+      #061a23
+    );
+}
+
+.evidence-title{
+  color:var(--yellow);
+  font-weight:1000;
+  font-size:15px;
+  margin-bottom:12px;
+}
+
+.evidence-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.evidence-card{
+  padding:13px;
+  border:1px solid #1b566a;
+  border-radius:11px;
+  background:#061a27;
+}
+
+.evidence-card h4{
+  color:var(--cyan);
+  font-size:12px;
+  margin-bottom:7px;
+}
+
+.evidence-card p{
+  color:#c5dfe6;
+  font-size:11px;
+  line-height:1.7;
+}
+
+/* =====================================================
+GRAPH
+===================================================== */
+
+.graph-box{
+  margin-top:10px;
+  padding:12px;
+  border:1px solid #194b60;
+  border-radius:10px;
+  background:#061a27;
+}
+
+.graph-title{
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:1000;
+  margin-bottom:8px;
+}
+
+canvas{
+  width:100%;
+  height:210px;
+  display:block;
+  border-radius:8px;
+  background:#04151d;
+}
+
+/* =====================================================
+REPORT
+===================================================== */
+
+.report-screen{
+  max-width:1050px;
+  margin:auto;
+}
+
+.report-card{
+  padding:28px;
+  border:1px solid #21809b;
+  border-radius:24px;
+  background:
+    linear-gradient(
+      145deg,
+      #082b37,
+      #04151d
+    );
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+
+.report-head{
+  text-align:center;
+  padding-bottom:20px;
+  border-bottom:1px solid #1b5264;
+}
+
+.report-head-icon{
+  font-size:65px;
+}
+
+.report-head h1{
+  font-size:34px;
+}
+
+.report-head p{
+  margin-top:5px;
+  color:var(--yellow);
+}
+
+.report-score{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  margin:20px 0;
+  flex-wrap:wrap;
+}
+
+.big-score{
+  text-align:center;
+}
+
+.big-score strong{
+  display:block;
+  color:var(--yellow);
+  font-size:48px;
+}
+
+.big-score span{
+  color:#8caeb8;
+  font-size:11px;
+}
+
+.score-board{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:15px;
+}
+
+.score-item{
+  padding:12px 6px;
+  text-align:center;
+  border:1px solid #1a5062;
+  border-radius:10px;
+  background:#061a25;
+}
+
+.score-item strong{
+  display:block;
+  color:var(--cyan);
+  font-size:23px;
+}
+
+.score-item small{
+  color:#89abb5;
+  font-size:9px;
+}
+
+.report-sections{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:18px;
+}
+
+.report-section{
+  padding:14px;
+  border:1px solid #1a5062;
+  border-radius:12px;
+  background:#061a25;
+}
+
+.report-section h3{
+  color:var(--cyan);
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.report-section p{
+  color:#c5dfe5;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.report-discovery{
+  grid-column:1/-1;
+  padding:16px;
+  border:1px solid rgba(255,216,90,.4);
+  border-radius:13px;
+  background:rgba(255,216,90,.06);
+}
+
+.report-discovery h3{
+  color:var(--yellow);
+  margin-bottom:7px;
+}
+
+.report-buttons{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:18px;
+}
+
+.report-buttons button{
+  padding:12px;
+  border:0;
+  border-radius:11px;
+  font-weight:1000;
+  color:#071820;
+  background:linear-gradient(135deg,#ffd94a,#ff951c);
+}
+
+.report-buttons .dark{
+  color:#dff6fa;
+  border:1px solid #285b6c;
+  background:#071c26;
+}
+
+/* =====================================================
+FINAL MISSION
+===================================================== */
+
+.final-card{
+  max-width:1050px;
+  margin:auto;
+  padding:30px;
+  border:1px solid #2a8da6;
+  border-radius:24px;
+  background:
+    linear-gradient(
+      145deg,
+      #092d39,
+      #04151d
+    );
+}
+
+.final-header{
+  text-align:center;
+  margin-bottom:22px;
+}
+
+.final-header .icon{
+  font-size:70px;
+}
+
+.final-header h1{
+  font-size:34px;
+}
+
+.final-header p{
+  color:var(--yellow);
+  margin-top:5px;
+}
+
+.final-situation{
+  padding:18px;
+  border:1px solid #1b6277;
+  border-radius:14px;
+  background:#061a27;
+  color:#c9e4e9;
+  line-height:1.9;
+  font-size:13px;
+  margin-bottom:18px;
+}
+
+.final-question{
+  font-size:20px;
+  line-height:1.6;
+  margin-bottom:14px;
+}
+
+.final-options{
+  display:grid;
+  gap:10px;
+}
+
+.final-option{
+  padding:14px;
+  text-align:left;
+  border:1px solid #1b5970;
+  border-radius:11px;
+  color:#d9eef3;
+  background:#071d2b;
+}
+
+.final-option.correct{
+  border-color:var(--green);
+  background:rgba(53,223,135,.15);
+}
+
+.final-option.wrong{
+  border-color:var(--red);
+  background:rgba(255,70,88,.13);
+}
+
+.final-feedback{
+  margin-top:15px;
+  padding:13px;
+  border-radius:10px;
+  background:#061a27;
+  color:#c5dfe6;
+  line-height:1.8;
+  font-size:12px;
+}
+
+.final-next{
+  width:100%;
+  margin-top:12px;
+  padding:12px;
+  border:0;
+  border-radius:11px;
+  color:#071522;
+  font-weight:1000;
+  background:linear-gradient(135deg,#ffd94a,#ff951c);
+  display:none;
+}
+
+.final-complete{
+  display:none;
+  text-align:center;
+  padding:35px 10px;
+}
+
+.final-complete .icon{
+  font-size:80px;
+}
+
+.final-complete h2{
+  font-size:32px;
+  margin:10px 0;
+}
+
+.final-complete p{
+  color:#c5dfe6;
+  line-height:1.9;
+}
+
+.score{
+  margin:15px 0;
+  color:var(--yellow);
+  font-size:44px;
+  font-weight:1000;
+}
+
+/* =====================================================
+EVENT
+===================================================== */
+
+.event-overlay{
+  position:fixed;
+  inset:0;
+  z-index:999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(0,8,13,.78);
+  backdrop-filter:blur(7px);
+}
+
+.event-overlay.show{
+  display:flex;
+}
+
+.event-card{
+  width:min(600px,100%);
+  padding:25px;
+  border:2px solid var(--orange);
+  border-radius:22px;
+  background:
+    linear-gradient(
+      145deg,
+      #142c34,
+      #06171e
+    );
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+  text-align:center;
+}
+
+.event-icon{
+  font-size:55px;
+}
+
+.event-card h2{
+  margin:8px 0;
+  color:var(--yellow);
+}
+
+.event-card p{
+  color:#c6dfe5;
+  line-height:1.8;
+  font-size:13px;
+}
+
+.event-choices{
+  display:grid;
+  gap:8px;
+  margin-top:15px;
+}
+
+.event-choice{
+  padding:12px;
+  border:1px solid #27596a;
+  border-radius:10px;
+  color:#dff5f8;
+  background:#071c26;
+  text-align:left;
+}
+
+/* =====================================================
+RESPONSIVE
+===================================================== */
+
+@media(max-width:1250px){
+
+  .lab-layout{
+    grid-template-columns:290px 1fr;
+  }
+
+  .right-panel{
+    grid-column:1/-1;
+  }
+
+}
+
+@media(max-width:900px){
+
+  .lab-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .progress-overview{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+}
+
+@media(max-width:750px){
+
+  .lab-layout{
+    grid-template-columns:1fr;
+  }
+
+  .scene{
+    height:430px;
+  }
+
+  .metrics{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .compare-grid,
+  .report-sections,
+  .evidence-grid{
+    grid-template-columns:1fr;
+  }
+
+  .report-buttons{
+    grid-template-columns:1fr;
+  }
+
+  .score-board{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:600px){
+
+  .lab-grid{
+    grid-template-columns:1fr;
+  }
+
+  .start-card{
+    min-height:600px;
+  }
+
+  .brand{
+    font-size:13px;
+  }
+
+  .progress-overview{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+/* =====================================================
+END STYLE
+===================================================== */
+</style>
+
+<style>
+/* =========================================================
+   DISASTER LAB 3.2
+   PART 3
+   REALISTIC DISASTER VISUAL ENGINE
+   ========================================================= */
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+.scene{
+    position:relative;
+    width:100%;
+    height:100%;
+    min-height:380px;
+    overflow:hidden;
+
+    border-radius:18px;
+
+    background:#071820;
+
+    isolation:isolate;
+
+    box-shadow:
+        inset 0 0 60px rgba(0,0,0,.25),
+        0 10px 30px rgba(0,0,0,.22);
+}
+
+/*
+   ชั้นบรรยากาศด้านหน้า
+   ไม่บัง interaction
+*/
+.scene::after{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    z-index:800;
+
+    pointer-events:none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.035),
+            transparent 30%,
+            rgba(0,0,0,.08) 78%,
+            rgba(0,0,0,.16)
+        );
+}
+
+
+/* =========================================================
+   SKY
+========================================================= */
+
+.sky{
+    position:absolute;
+    inset:0;
+
+    z-index:1;
+
+    background:
+        linear-gradient(
+            180deg,
+            #5aaac5 0%,
+            #83c1d0 28%,
+            #b4d5d5 55%,
+            #a0b28f 76%,
+            #697e5d 100%
+        );
+
+    transition:
+        filter 1s ease,
+        background 1s ease;
+}
+
+.sky::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 8%,
+            rgba(255,255,255,.22),
+            transparent 45%
+        );
+
+    pointer-events:none;
+}
+
+.sky::after{
+    content:"";
+
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+
+    height:40%;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent,
+            rgba(170,190,175,.20)
+        );
+
+    filter:blur(8px);
+
+    pointer-events:none;
+}
+
+
+/* =========================================================
+   CLOUD
+========================================================= */
+
+.cloud{
+    position:absolute;
+
+    width:125px;
+    height:34px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.92),
+            rgba(215,228,232,.72)
+        );
+
+    border-radius:50px;
+
+    opacity:.72;
+
+    filter:blur(.7px);
+
+    box-shadow:
+        18px -15px 0 -1px rgba(255,255,255,.86),
+        48px -21px 0 2px rgba(255,255,255,.90),
+        78px -10px 0 0 rgba(255,255,255,.78),
+
+        0 7px 14px rgba(70,95,105,.10);
+
+    animation:
+        cloudMove 42s linear infinite;
+}
+
+.cloud.c1{
+    top:12%;
+    left:-150px;
+}
+
+.cloud.c2{
+    top:27%;
+    left:34%;
+
+    transform:scale(.72);
+
+    opacity:.46;
+
+    animation-duration:55s;
+}
+
+@keyframes cloudMove{
+
+    0%{
+        transform:translateX(-30px);
+    }
+
+    50%{
+        transform:translateX(90px);
+    }
+
+    100%{
+        transform:translateX(-30px);
+    }
+}
+
+
+/* =========================================================
+   SUN
+========================================================= */
+
+.sun{
+    position:absolute;
+
+    width:72px;
+    height:72px;
+
+    right:9%;
+    top:8%;
+
+    z-index:3;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #fffde0 0%,
+            #fff0a0 32%,
+            #ffd45a 54%,
+            rgba(255,212,90,.20) 72%,
+            transparent 75%
+        );
+
+    box-shadow:
+        0 0 25px rgba(255,224,120,.70),
+        0 0 70px rgba(255,220,100,.30);
+}
+
+
+/* =========================================================
+   FLOOD SCENE
+========================================================= */
+
+/* ภูเขาด้านหลัง */
+
+.flood-hill{
+    position:absolute;
+
+    width:72%;
+    height:38%;
+
+    right:-8%;
+    bottom:22%;
+
+    z-index:5;
+
+    background:
+        linear-gradient(
+            145deg,
+            #7d9870 0%,
+            #647d58 36%,
+            #506847 68%,
+            #364b39 100%
+        );
+
+    /*
+       รูปทรงลาดที่ไม่เป็นสามเหลี่ยมแหลมเกินไป
+    */
+    clip-path:
+        polygon(
+            0 100%,
+            15% 78%,
+            29% 61%,
+            42% 43%,
+            55% 48%,
+            68% 30%,
+            80% 47%,
+            100% 58%,
+            100% 100%
+        );
+
+    filter:
+        drop-shadow(
+            0 9px 12px rgba(0,0,0,.18)
+        );
+}
+
+.flood-hill::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            125deg,
+            rgba(255,255,255,.10),
+            transparent 38%,
+            rgba(0,0,0,.18)
+        );
+}
+
+
+/* พื้นดิน */
+
+.flood-ground{
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    height:37%;
+
+    z-index:8;
+
+    background:
+        linear-gradient(
+            180deg,
+            #74955b 0%,
+            #5b7b4c 38%,
+            #456542 68%,
+            #2e4d36 100%
+        );
+
+    box-shadow:
+        inset 0 9px 18px rgba(255,255,255,.05);
+}
+
+.flood-ground::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        radial-gradient(
+            ellipse at 18% 25%,
+            rgba(135,165,93,.28),
+            transparent 32%
+        ),
+        radial-gradient(
+            ellipse at 78% 60%,
+            rgba(30,65,38,.28),
+            transparent 42%
+        );
+}
+
+.flood-ground::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    opacity:.11;
+
+    background:
+        repeating-linear-gradient(
+            25deg,
+            transparent 0 13px,
+            rgba(255,255,255,.14) 14px 15px
+        );
+}
+
+
+/* =========================================================
+   ROAD
+========================================================= */
+
+.flood-road{
+    position:absolute;
+
+    width:120%;
+    height:28%;
+
+    left:-10%;
+    bottom:9%;
+
+    z-index:10;
+
+    transform:rotate(-5deg);
+
+    background:
+        linear-gradient(
+            90deg,
+            #292f31 0%,
+            #41494b 28%,
+            #535b5d 50%,
+            #3c4446 72%,
+            #272d2f 100%
+        );
+
+    box-shadow:
+        0 -3px 0 rgba(255,255,255,.09),
+        0 9px 17px rgba(0,0,0,.22);
+}
+
+.flood-road::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    opacity:.10;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 20px,
+            rgba(255,255,255,.12) 21px 22px
+        );
+}
+
+.flood-road::after{
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:46%;
+
+    width:100%;
+    height:5px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #e4d16d 0 35px,
+            transparent 35px 65px
+        );
+
+    opacity:.80;
+}
+
+
+/* =========================================================
+   TREE
+========================================================= */
+
+.tree{
+    position:absolute;
+
+    width:16px;
+    height:82px;
+
+    z-index:20;
+
+    background:
+        linear-gradient(
+            90deg,
+            #352318,
+            #765139 38%,
+            #573a26 67%,
+            #291b13 100%
+        );
+
+    border-radius:
+        5px 5px 3px 3px;
+
+    transform-origin:bottom;
+
+    box-shadow:
+        4px 6px 8px rgba(0,0,0,.20);
+}
+
+.tree::before{
+    content:"";
+
+    position:absolute;
+
+    width:76px;
+    height:76px;
+
+    left:50%;
+    top:-52px;
+
+    transform:translateX(-50%);
+
+    border-radius:
+        48% 52% 45% 55%;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #8bb86a 0%,
+            #60964f 30%,
+            #397441 66%,
+            #214d31 100%
+        );
+
+    box-shadow:
+        18px 16px 0 -8px #356b3c,
+        -20px 20px 0 -9px #427c45,
+        4px 30px 12px rgba(0,0,0,.18);
+}
+
+.tree::after{
+    content:"";
+
+    position:absolute;
+
+    width:54px;
+    height:16px;
+
+    left:-19px;
+    bottom:-4px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(20,65,55,.35),
+            transparent 70%
+        );
+
+    filter:blur(3px);
+}
+
+.tree.t1{
+    left:8%;
+    bottom:26%;
+    transform:scale(.90);
+}
+
+.tree.t2{
+    left:73%;
+    bottom:28%;
+    transform:scale(.72);
+}
+
+.tree.t3{
+    left:88%;
+    bottom:23%;
+    transform:scale(.55);
+}
+
+
+/* =========================================================
+   HOUSE
+========================================================= */
+
+.house{
+    position:absolute;
+
+    width:115px;
+    height:88px;
+
+    left:48%;
+    bottom:25%;
+
+    z-index:35;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ad9270 0%,
+            #d4bd96 25%,
+            #ead5ad 52%,
+            #c1a278 78%,
+            #997b58 100%
+        );
+
+    border:
+        3px solid #614633;
+
+    border-radius:3px;
+
+    box-shadow:
+        8px 11px 20px rgba(0,0,0,.27),
+        inset 0 0 12px rgba(255,255,255,.14);
+
+    transition:
+        transform .8s ease,
+        filter .8s ease;
+}
+
+.house::before{
+    content:"";
+
+    position:absolute;
+
+    left:-13px;
+    top:-45px;
+
+    width:133px;
+    height:61px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4c2925 0%,
+            #733931 35%,
+            #995046 58%,
+            #512b27 100%
+        );
+
+    clip-path:
+        polygon(
+            50% 0,
+            100% 75%,
+            94% 100%,
+            6% 100%,
+            0 75%
+        );
+
+    border:
+        2px solid #3e221e;
+
+    box-shadow:
+        0 7px 10px rgba(0,0,0,.22);
+}
+
+.house::after{
+    content:"";
+
+    position:absolute;
+
+    width:24px;
+    height:43px;
+
+    left:45px;
+    bottom:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4e301f,
+            #815638 48%,
+            #50301f
+        );
+
+    border:
+        2px solid #392416;
+}
+
+
+/* =========================================================
+   WINDOWS
+========================================================= */
+
+.window{
+    position:absolute;
+
+    width:22px;
+    height:22px;
+
+    top:22px;
+
+    z-index:38;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 45%,
+            #665347 46% 54%,
+            transparent 55%
+        ),
+        linear-gradient(
+            0deg,
+            transparent 45%,
+            #665347 46% 54%,
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #c9eef4,
+            #75b7c9
+        );
+
+    border:
+        2px solid #554235;
+
+    box-shadow:
+        inset 0 0 5px rgba(255,255,255,.42),
+        0 2px 4px rgba(0,0,0,.20);
+}
+
+.window.w1{
+    left:13px;
+}
+
+.window.w2{
+    right:13px;
+}
+
+
+/* =========================================================
+   FLOOD WATER
+========================================================= */
+
+.water{
+    position:absolute;
+
+    left:-4%;
+    right:-4%;
+    bottom:-2%;
+
+    height:0%;
+
+    z-index:40;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(113,211,228,.68) 0%,
+            rgba(52,169,198,.82) 26%,
+            rgba(20,119,159,.92) 65%,
+            rgba(8,65,101,.97) 100%
+        );
+
+    border-top:0;
+
+    box-shadow:
+        0 -5px 20px rgba(54,188,216,.28),
+        inset 0 12px 20px rgba(255,255,255,.08);
+
+    transition:
+        height 1.8s cubic-bezier(.2,.75,.2,1);
+}
+
+
+/*
+   ผิวน้ำ
+*/
+
+.water::before{
+    content:"";
+
+    position:absolute;
+
+    left:-5%;
+    top:-9px;
+
+    width:110%;
+    height:20px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(235,251,252,.70) 0%,
+            rgba(170,225,234,.34) 34%,
+            transparent 72%
+        );
+
+    filter:blur(1px);
+
+    animation:
+        waterSurface 3.6s ease-in-out infinite;
+}
+
+@keyframes waterSurface{
+
+    0%,100%{
+        transform:
+            translateX(-14px)
+            scaleY(.82);
+    }
+
+    50%{
+        transform:
+            translateX(14px)
+            scaleY(1.12);
+    }
+}
+
+
+/*
+   แสงและความลึกของน้ำ
+*/
+
+.water::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 20%,
+            rgba(255,255,255,.17),
+            transparent 27%
+        ),
+        radial-gradient(
+            ellipse at 70% 35%,
+            rgba(255,255,255,.10),
+            transparent 32%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.05),
+            transparent 25%,
+            rgba(0,35,65,.18)
+        );
+
+    animation:
+        waterShimmer 4s ease-in-out infinite;
+}
+
+@keyframes waterShimmer{
+
+    0%,100%{
+        opacity:.45;
+    }
+
+    50%{
+        opacity:.90;
+    }
+}
+
+
+/* =========================================================
+   RAIN
+========================================================= */
+
+.rain-layer{
+    position:absolute;
+    inset:0;
+
+    z-index:60;
+
+    pointer-events:none;
+
+    transition:
+        opacity .5s ease;
+}
+
+.rain-drop{
+    position:absolute;
+
+    top:-40px;
+
+    width:1.4px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(220,248,255,0),
+            rgba(210,241,255,.86)
+        );
+
+    border-radius:50%;
+
+    transform:rotate(12deg);
+
+    animation:
+        rainFall linear infinite;
+
+    filter:
+        drop-shadow(
+            0 0 2px rgba(180,230,255,.30)
+        );
+}
+
+@keyframes rainFall{
+
+    0%{
+        transform:
+            translate3d(0,-40px,0)
+            rotate(12deg);
+    }
+
+    100%{
+        transform:
+            translate3d(-55px,520px,0)
+            rotate(12deg);
+    }
+}
+
+.rain-darken{
+    position:absolute;
+    inset:0;
+
+    z-index:55;
+
+    pointer-events:none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(5,20,29,.76),
+            rgba(12,38,48,.35),
+            rgba(5,20,28,.10)
+        );
+
+    opacity:0;
+
+    transition:
+        opacity .7s ease;
+}
+
+
+/* =========================================================
+   COASTAL EROSION
+========================================================= */
+
+.coast-sea{
+    position:absolute;
+    inset:0;
+
+    z-index:1;
+
+    background:
+        linear-gradient(
+            180deg,
+            #83d4e6 0%,
+            #349fbd 35%,
+            #087397 68%,
+            #034962 100%
+        );
+}
+
+.coast-sea::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        repeating-linear-gradient(
+            175deg,
+            rgba(255,255,255,.10) 0 2px,
+            transparent 2px 20px
+        );
+
+    animation:
+        seaMove 6s linear infinite;
+}
+
+@keyframes seaMove{
+
+    0%{
+        transform:translateX(-25px);
+    }
+
+    100%{
+        transform:translateX(25px);
+    }
+}
+
+
+/* ชายหาด */
+
+.coast-sand{
+    position:absolute;
+
+    left:0;
+    bottom:0;
+
+    width:57%;
+    height:48%;
+
+    z-index:10;
+
+    background:
+        linear-gradient(
+            150deg,
+            #e1ca91 0%,
+            #ccb57b 40%,
+            #a48c5f 72%,
+            #806b49 100%
+        );
+
+    clip-path:
+        polygon(
+            0 24%,
+            35% 16%,
+            68% 7%,
+            100% 0,
+            100% 100%,
+            0 100%
+        );
+
+    transition:
+        width 1.2s ease;
+
+    box-shadow:
+        inset 0 10px 18px rgba(255,255,255,.10);
+}
+
+.coast-sand::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    opacity:.13;
+
+    background:
+        repeating-linear-gradient(
+            20deg,
+            transparent 0 12px,
+            rgba(75,55,30,.35) 13px 14px
+        );
+}
+
+
+/* หน้าผา */
+
+.coast-cliff{
+    position:absolute;
+
+    right:0;
+    bottom:0;
+
+    width:42%;
+    height:55%;
+
+    z-index:12;
+
+    background:
+        linear-gradient(
+            150deg,
+            #927b5d 0%,
+            #6f5b45 42%,
+            #514337 70%,
+            #37322c 100%
+        );
+
+    clip-path:
+        polygon(
+            30% 0,
+            100% 18%,
+            100% 100%,
+            0 100%,
+            5% 72%
+        );
+
+    transition:
+        width 1.2s ease,
+        transform 1.2s ease;
+
+    box-shadow:
+        -12px -4px 18px rgba(0,0,0,.22);
+}
+
+.coast-cliff::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    opacity:.18;
+
+    background:
+        repeating-linear-gradient(
+            115deg,
+            transparent 0 15px,
+            rgba(35,25,18,.48) 16px 18px
+        );
+}
+
+
+/* คลื่นชายฝั่ง */
+
+.wave{
+    position:absolute;
+
+    width:58%;
+    height:46%;
+
+    left:54%;
+    bottom:6%;
+
+    z-index:15;
+
+    border-radius:
+        55% 45% 0 0;
+
+    background:
+        linear-gradient(
+            160deg,
+            rgba(145,231,241,.94),
+            rgba(39,157,188,.94) 38%,
+            rgba(10,111,149,.95) 75%,
+            rgba(4,75,107,.99)
+        );
+
+    transform-origin:left bottom;
+
+    transition:
+        transform 1.2s ease,
+        opacity .8s ease;
+
+    box-shadow:
+        -15px -7px 25px rgba(120,231,245,.34);
+}
+
+.wave::before{
+    content:"";
+
+    position:absolute;
+
+    width:82%;
+    height:20px;
+
+    left:-10%;
+    top:8%;
+
+    border-radius:50%;
+
+    background:
+        repeating-linear-gradient(
+            170deg,
+            rgba(255,255,255,.92) 0 3px,
+            transparent 3px 16px
+        );
+}
+
+.wave-lines{
+    position:absolute;
+
+    left:43%;
+    right:0;
+    bottom:18%;
+
+    height:80px;
+
+    z-index:25;
+
+    background:
+        repeating-radial-gradient(
+            ellipse at center,
+            rgba(255,255,255,.52) 0 2px,
+            transparent 3px 15px
+        );
+
+    opacity:.60;
+}
+
+
+/* =========================================================
+   LANDSLIDE
+========================================================= */
+
+.landslide-mountain{
+    position:absolute;
+
+    left:-5%;
+    right:-5%;
+    bottom:0;
+
+    height:78%;
+
+    z-index:5;
+
+    background:
+        linear-gradient(
+            145deg,
+            #7c825c 0%,
+            #696f50 30%,
+            #555a44 60%,
+            #3d4035 100%
+        );
+
+    clip-path:
+        polygon(
+            0 100%,
+            10% 75%,
+            26% 55%,
+            43% 17%,
+            58% 39%,
+            76% 63%,
+            100% 73%,
+            100% 100%
+        );
+}
+
+.landslide-mountain::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            125deg,
+            rgba(255,255,255,.08),
+            transparent 35%,
+            rgba(0,0,0,.25)
+        );
+}
+
+
+/* ดินที่เปิดออก */
+
+.slide-soil{
+    position:absolute;
+
+    width:58%;
+    height:34%;
+
+    left:27%;
+    bottom:16%;
+
+    z-index:15;
+
+    background:
+        linear-gradient(
+            145deg,
+            #78563a,
+            #a2754d 38%,
+            #714d34 68%,
+            #493327 100%
+        );
+
+    clip-path:
+        polygon(
+            8% 0,
+            100% 15%,
+            84% 100%,
+            0 80%
+        );
+}
+
+
+/* มวลดิน */
+
+.slide-mass{
+    position:absolute;
+
+    width:40%;
+    height:25%;
+
+    left:42%;
+    bottom:25%;
+
+    z-index:30;
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            #ad7c50 0%,
+            #805637 50%,
+            #553a28 78%,
+            #35261d 100%
+        );
+
+    border-radius:
+        35% 55% 45% 60%;
+
+    opacity:.2;
+
+    transition:
+        transform 1.8s cubic-bezier(.15,.8,.25,1),
+        opacity .8s ease;
+
+    box-shadow:
+        0 20px 25px rgba(0,0,0,.32);
+}
+
+
+/* รอยร้าว */
+
+.crack{
+    position:absolute;
+
+    width:100px;
+    height:4px;
+
+    z-index:35;
+
+    background:#25231f;
+
+    opacity:0;
+
+    transition:
+        opacity .7s ease;
+}
+
+.crack::after{
+    content:"";
+
+    position:absolute;
+
+    width:55px;
+    height:4px;
+
+    background:#25231f;
+
+    transform:rotate(35deg);
+
+    transform-origin:left;
+}
+
+.crack.c1{
+    left:42%;
+    bottom:53%;
+
+    transform:rotate(-15deg);
+}
+
+.crack.c2{
+    left:57%;
+    bottom:42%;
+
+    transform:rotate(10deg);
+}
+
+
+/* =========================================================
+   EARTHQUAKE
+========================================================= */
+
+.quake-ground{
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    height:38%;
+
+    z-index:5;
+
+    background:
+        linear-gradient(
+            180deg,
+            #708a5b 0%,
+            #506c4a 50%,
+            #344e3b 100%
+        );
+}
+
+.quake-ground::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    opacity:.10;
+
+    background:
+        repeating-linear-gradient(
+            25deg,
+            transparent 0 16px,
+            rgba(0,0,0,.18) 17px 18px
+        );
+}
+
+.quake-road{
+    position:absolute;
+
+    left:-5%;
+    right:-5%;
+
+    bottom:13%;
+
+    height:22%;
+
+    z-index:10;
+
+    transform:rotate(-4deg);
+
+    background:
+        linear-gradient(
+            90deg,
+            #303638,
+            #51595a 40%,
+            #5d6465 52%,
+            #343a3c 100%
+        );
+
+    box-shadow:
+        0 8px 18px rgba(0,0,0,.24);
+}
+
+
+/* อาคาร */
+
+.city{
+    position:absolute;
+
+    bottom:34%;
+
+    width:80px;
+
+    z-index:20;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4c5c63,
+            #87979b 42%,
+            #52636a 70%,
+            #3b4b51 100%
+        );
+
+    border:
+        2px solid #304047;
+
+    transition:
+        transform .1s linear;
+
+    box-shadow:
+        7px 8px 14px rgba(0,0,0,.22);
+}
+
+.city::before{
+    content:"";
+
+    position:absolute;
+
+    inset:8px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #ffe98a 0 9px,
+            transparent 9px 18px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,233,138,.85) 0 8px,
+            transparent 8px 17px
+        );
+
+    opacity:.72;
+}
+
+.city.damage{
+    filter:
+        brightness(.60)
+        contrast(1.2)
+        saturate(.8);
+}
+
+.city.damage::after{
+    content:"";
+
+    position:absolute;
+
+    width:80%;
+    height:4px;
+
+    left:10%;
+    top:50%;
+
+    background:#3c3029;
+
+    transform:rotate(-12deg);
+
+    box-shadow:
+        0 9px 0 rgba(60,48,41,.70);
+}
+
+.city.c1{
+    left:13%;
+    height:145px;
+}
+
+.city.c2{
+    left:42%;
+    height:185px;
+    width:95px;
+}
+
+.city.c3{
+    right:10%;
+    height:125px;
+}
+
+
+/* รอยแตกพื้น */
+
+.quake-crack{
+    position:absolute;
+
+    left:36%;
+    bottom:14%;
+
+    width:190px;
+    height:8px;
+
+    z-index:25;
+
+    background:#211f1d;
+
+    clip-path:
+        polygon(
+            0 40%,
+            18% 0,
+            28% 100%,
+            44% 35%,
+            61% 100%,
+            78% 15%,
+            100% 55%,
+            100% 75%,
+            75% 35%,
+            60% 100%,
+            40% 45%,
+            25% 100%,
+            12% 35%,
+            0 80%
+        );
+
+    opacity:0;
+
+    transition:
+        opacity .7s ease;
+}
+
+
+/* =========================================================
+   TSUNAMI
+========================================================= */
+
+.tsunami-sea{
+    position:absolute;
+    inset:0;
+
+    z-index:1;
+
+    background:
+        linear-gradient(
+            180deg,
+            #76d0e4 0%,
+            #2499bd 34%,
+            #08769c 65%,
+            #034a6b 100%
+        );
+}
+
+.tsunami-sea::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        repeating-linear-gradient(
+            175deg,
+            rgba(255,255,255,.16) 0 2px,
+            transparent 2px 18px
+        );
+
+    animation:
+        seaMove 5s linear infinite;
+}
+
+.tsunami-sea::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.08),
+            transparent 40%,
+            rgba(0,20,40,.16)
+        );
+}
+
+
+/* คลื่นสึนามิ */
+
+.tsunami-wave{
+    position:absolute;
+
+    right:-5%;
+    bottom:-8%;
+
+    width:55%;
+    height:60%;
+
+    z-index:25;
+
+    border-radius:
+        70% 30% 0 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            #d4f9fb 0%,
+            #91e7ef 12%,
+            #43c8df 28%,
+            #087fa8 60%,
+            #04506f 100%
+        );
+
+    transition:
+        width 1.4s ease,
+        height 1.4s ease,
+        transform 1.4s cubic-bezier(.18,.8,.2,1);
+
+    box-shadow:
+        -22px -14px 38px rgba(126,235,245,.40);
+}
+
+.tsunami-wave::before{
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:5%;
+
+    width:100%;
+    height:35px;
+
+    border-radius:50%;
+
+    background:
+        repeating-linear-gradient(
+            165deg,
+            rgba(255,255,255,.96) 0 4px,
+            transparent 4px 18px
+        );
+}
+
+.tsunami-wave::after{
+    content:"";
+
+    position:absolute;
+
+    left:12%;
+    top:16%;
+
+    width:60%;
+    height:55%;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.28),
+            transparent 55%
+        );
+
+    filter:blur(5px);
+}
+
+
+/* ฟองคลื่น */
+
+.tsunami-foam{
+    position:absolute;
+
+    right:22%;
+    bottom:33%;
+
+    width:220px;
+    height:90px;
+
+    z-index:40;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255,255,255,.92),
+            rgba(255,255,255,.28) 45%,
+            transparent 72%
+        );
+
+    filter:blur(2px);
+
+    transition:
+        transform 1.4s ease;
+}
+
+
+/* =========================================================
+   RISK
+========================================================= */
+
+.risk{
+    transition:
+        box-shadow .5s ease,
+        border-color .5s ease,
+        background .5s ease;
+}
+
+.risk.low{
+    box-shadow:
+        0 0 20px rgba(62,212,153,.12);
+}
+
+.risk.medium{
+    box-shadow:
+        0 0 25px rgba(255,208,76,.16);
+}
+
+.risk.high{
+    box-shadow:
+        0 0 30px rgba(255,145,64,.22);
+}
+
+.risk.critical{
+    animation:
+        dangerPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes dangerPulse{
+
+    0%,100%{
+        box-shadow:
+            0 0 15px rgba(255,70,70,.15);
+    }
+
+    50%{
+        box-shadow:
+            0 0 35px rgba(255,70,70,.48);
+    }
+}
+
+
+/* =========================================================
+   REALISTIC WEATHER STATES
+========================================================= */
+
+.scene.weather-heavy .sky{
+    filter:
+        brightness(.66)
+        saturate(.78)
+        contrast(1.06);
+}
+
+.scene.weather-heavy .sun{
+    opacity:.12;
+}
+
+.scene.weather-heavy .cloud{
+    opacity:.90;
+}
+
+.scene.weather-heavy .rain-darken{
+    opacity:1;
+}
+
+
+/* =========================================================
+   CONTROL PANEL
+========================================================= */
+
+.control{
+    padding:12px;
+    margin-bottom:10px;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(9,42,53,.97),
+            rgba(4,25,33,.98)
+        );
+
+    border:
+        1px solid rgba(105,214,236,.14);
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.04),
+        0 5px 15px rgba(0,0,0,.12);
+}
+
+.control-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:10px;
+
+    margin-bottom:8px;
+}
+
+.control-name{
+    color:#d9f7fb;
+
+    font-size:12px;
+
+    font-weight:700;
+}
+
+.control-value{
+    min-width:58px;
+
+    text-align:right;
+
+    color:#65e5ff;
+
+    font-size:11px;
+
+    font-weight:800;
+}
+
+.control-hint{
+    margin-top:6px;
+
+    color:#719aa5;
+
+    font-size:9px;
+
+    line-height:1.5;
+}
+
+
+/* =========================================================
+   RANGE
+========================================================= */
+
+input[type="range"]{
+    width:100%;
+    height:6px;
+
+    margin:7px 0;
+
+    appearance:none;
+    -webkit-appearance:none;
+
+    background:
+        linear-gradient(
+            90deg,
+            #29bfdc,
+            #195467
+        );
+
+    border-radius:20px;
+
+    outline:none;
+}
+
+input[type="range"]::-webkit-slider-thumb{
+    appearance:none;
+    -webkit-appearance:none;
+
+    width:22px;
+    height:22px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #ffffff,
+            #dffaff
+        );
+
+    border:
+        4px solid #32d5f1;
+
+    box-shadow:
+        0 0 10px rgba(50,213,241,.55);
+}
+
+input[type="range"]::-moz-range-thumb{
+    width:22px;
+    height:22px;
+
+    border-radius:50%;
+
+    background:#dffaff;
+
+    border:
+        4px solid #32d5f1;
+}
+
+
+/* =========================================================
+   SELECT
+========================================================= */
+
+select{
+    width:100%;
+    min-height:40px;
+
+    border-radius:9px;
+
+    border:
+        1px solid rgba(101,220,240,.25);
+
+    background:
+        linear-gradient(
+            180deg,
+            #092530,
+            #061b24
+        );
+
+    color:#d9f7fb;
+
+    padding:8px 10px;
+
+    font-size:12px;
+
+    outline:none;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+button{
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+.hypothesis-option,
+.final-option,
+.event-choice{
+    width:100%;
+
+    text-align:left;
+
+    padding:12px 14px;
+
+    margin:5px 0;
+
+    border-radius:10px;
+
+    border:
+        1px solid rgba(110,219,237,.16);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(10,43,55,.96),
+            rgba(5,27,35,.96)
+        );
+
+    color:#d9f7fb;
+
+    font-size:11px;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .15s ease,
+        box-shadow .25s ease;
+}
+
+.hypothesis-option:hover,
+.final-option:hover,
+.event-choice:hover{
+    border-color:
+        rgba(104,226,247,.60);
+
+    background:
+        rgba(16,67,82,.96);
+
+    box-shadow:
+        0 5px 14px rgba(0,0,0,.16);
+}
+
+.hypothesis-option.selected{
+    border-color:#65e5ff;
+
+    background:
+        rgba(30,116,138,.38);
+
+    box-shadow:
+        0 0 12px rgba(101,229,255,.14);
+}
+
+.final-option.correct{
+    border-color:#50dfa2;
+
+    background:
+        rgba(42,145,105,.30);
+}
+
+.final-option.wrong{
+    border-color:#ff6666;
+
+    background:
+        rgba(145,50,50,.27);
+}
+
+
+/* =========================================================
+   HISTORY
+========================================================= */
+
+.history-row{
+    display:flex;
+    gap:10px;
+
+    padding:10px;
+    margin:7px 0;
+
+    border-radius:10px;
+
+    background:
+        rgba(6,30,39,.92);
+
+    border-left:
+        3px solid #36d4ed;
+
+    color:#bddce2;
+
+    font-size:10px;
+
+    line-height:1.6;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,.08);
+}
+
+.history-badge{
+    flex:none;
+
+    width:26px;
+    height:26px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #164b59,
+            #0d3340
+        );
+
+    color:#6ee9ff;
+
+    font-weight:800;
+}
+
+
+/* =========================================================
+   COMPARE
+========================================================= */
+
+.compare-panel{
+    display:none;
+}
+
+.compare-panel.show{
+    display:block;
+
+    animation:
+        fadeUp .4s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =========================================================
+   EVENT OVERLAY
+========================================================= */
+
+#eventOverlay{
+    position:fixed;
+
+    inset:0;
+
+    z-index:9999;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:
+        rgba(2,10,15,.82);
+
+    backdrop-filter:blur(8px);
+
+    -webkit-backdrop-filter:blur(8px);
+}
+
+#eventOverlay.show{
+    display:flex;
+}
+
+.event-box{
+    width:min(520px,94vw);
+
+    max-height:90vh;
+
+    overflow:auto;
+
+    padding:24px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0b303c,
+            #041820
+        );
+
+    border:
+        1px solid rgba(98,224,244,.25);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.55);
+
+    animation:
+        eventPop .35s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes eventPop{
+
+    from{
+        opacity:0;
+
+        transform:
+            scale(.9)
+            translateY(20px);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            scale(1)
+            translateY(0);
+    }
+}
+
+#eventIcon{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+#eventTitle{
+    color:#e8fbff;
+
+    font-size:20px;
+
+    font-weight:800;
+
+    margin-bottom:8px;
+}
+
+#eventText{
+    color:#a7cbd3;
+
+    font-size:12px;
+
+    line-height:1.7;
+
+    margin-bottom:15px;
+}
+
+
+/* =========================================================
+   GRAPH
+========================================================= */
+
+#experimentGraph{
+    width:100%;
+    height:auto;
+
+    display:block;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #061c25,
+            #03131a
+        );
+
+    box-shadow:
+        inset 0 0 20px rgba(0,0,0,.18);
+}
+
+
+/* =========================================================
+   MOBILE / IPAD
+========================================================= */
+
+@media(max-width:900px){
+
+    .scene{
+        min-height:330px;
+
+        border-radius:14px;
+    }
+
+    .house{
+        left:46%;
+
+        transform-origin:
+            center bottom;
+    }
+
+    .city{
+        transform-origin:
+            center bottom;
+    }
+}
+
+
+@media(max-width:600px){
+
+    .scene{
+        min-height:300px;
+    }
+
+    .house{
+        width:88px;
+        height:68px;
+
+        left:42%;
+    }
+
+    .house::before{
+        width:104px;
+        height:48px;
+
+        left:-10px;
+        top:-35px;
+    }
+
+    .house::after{
+        width:20px;
+        height:33px;
+
+        left:33px;
+    }
+
+    .window{
+        width:18px;
+        height:18px;
+
+        top:17px;
+    }
+
+    .tree{
+        transform:scale(.72);
+
+        transform-origin:
+            bottom;
+    }
+
+    .city{
+        width:58px;
+    }
+
+    .city.c1{
+        height:110px;
+    }
+
+    .city.c2{
+        height:135px;
+
+        width:70px;
+    }
+
+    .city.c3{
+        height:95px;
+    }
+}
+
+
+/* =========================================================
+   SAFARI / IPAD GPU FIX
+========================================================= */
+
+.scene,
+.water,
+.tsunami-wave,
+.wave,
+.slide-mass,
+.house,
+.city,
+.flood-hill,
+.coast-cliff,
+.tree{
+
+    -webkit-transform:
+        translateZ(0);
+
+    transform:
+        translateZ(0);
+
+    will-change:
+        transform,
+        opacity;
+}
+
+input,
+button,
+select{
+    -webkit-user-select:none;
+
+    user-select:none;
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+========================================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation-duration:
+            .01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        scroll-behavior:
+            auto !important;
+
+        transition-duration:
+            .01ms !important;
+    }
+}
+</style>
+
+<style>
+
+/* =========================================================
+   MOBILE TOUCH + RESPONSIVE PATCH
+   DISASTER LAB 3.2
+========================================================= */
+
+html, body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    touch-action: manipulation;
+}
+
+button,
+.enter-btn,
+.primary-btn,
+.secondary-btn,
+.compare-btn,
+.start-button,
+.nav-btn,
+.hypothesis-option,
+.final-option,
+.final-next,
+.event-choice {
+    min-height: 44px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+input[type="range"] {
+    min-height: 44px;
+    width: 100%;
+    touch-action: pan-x;
+}
+
+select {
+    min-height: 44px;
+    font-size: 16px;
+}
+
+@media (max-width: 750px) {
+    .app {
+        width: 100%;
+        padding: 8px 8px 30px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-btn {
+        padding: 10px 12px;
+    }
+
+    .start-card {
+        width: 100%;
+        min-height: calc(100vh - 30px);
+        padding: 28px 16px;
+        border-radius: 22px;
+    }
+
+    .start-lab {
+        width: 96px;
+        height: 96px;
+        font-size: 50px;
+    }
+
+    .start-card h1 {
+        font-size: clamp(30px, 10vw, 48px);
+        letter-spacing: 2px;
+    }
+
+    .start-card h2 {
+        font-size: 18px;
+    }
+
+    .start-card p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .select-header,
+    .lab-header {
+        border-radius: 16px;
+        padding: 20px 12px;
+    }
+
+    .lab-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .lab-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .panel {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .scene {
+        width: 100%;
+        height: min(430px, 105vw);
+        min-height: 280px;
+        max-height: 430px;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .compare-grid,
+    .report-sections,
+    .evidence-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .report-buttons {
+        grid-template-columns: 1fr !important;
+    }
+
+    .score-board {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .report-card,
+    .final-card {
+        padding: 18px 12px;
+        border-radius: 18px;
+    }
+
+    .event-overlay {
+        padding: 10px;
+    }
+
+    .event-card {
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 18px 14px;
+    }
+
+    canvas {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .brand {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .scene {
+        min-height: 270px;
+    }
+
+    .lab-header-icon {
+        font-size: 42px;
+    }
+
+    .lab-header h1 {
+        font-size: 26px;
+    }
+
+    .mission-text {
+        font-size: 12px;
+    }
+
+    .control-name,
+    .control-value {
+        font-size: 12px;
+    }
+}
+
+</style>
+
+<style>
+
+/* =========================================================
+   MOBILE START BUTTON FALLBACK
+   Works even when the JavaScript click handler is unavailable.
+========================================================= */
+#selectScreen:target{
+    display:block !important;
+}
+
+body:has(#selectScreen:target) #startScreen{
+    display:none !important;
+}
+
+@media (max-width:750px){
+    .start-button{
+        position:relative;
+        z-index:9999;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        width:min(100%,360px);
+        min-height:54px;
+        padding:14px 24px;
+        touch-action:manipulation;
+        -webkit-user-select:none;
+        user-select:none;
+        -webkit-tap-highlight-color:rgba(0,0,0,.08);
+    }
+}
+
+</style>
+
+<style>
+
+#startGame{
+    text-decoration:none;
+}
+
+</style>
+<style>
+/* FINAL MOBILE BUTTON INTERACTION PATCH */
+.enter-btn{
+  position:relative;
+  z-index:50;
+  pointer-events:auto !important;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  touch-action:manipulation !important;
+}
+.lab-card{
+  position:relative;
+}
+.lab-card::before,
+.lab-card::after{
+  pointer-events:none !important;
+}
+</style>
+
+<style id="mobile-lab-final-fix">
+.enter-btn {
+  position: relative !important;
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: rgba(255,255,255,.15);
+  -webkit-touch-callout: none;
+  user-select: none;
+  cursor: pointer;
+}
+</style>
+
+<style id="ios-android-lab-css">
+.enter-btn{
+  position:relative!important;
+  z-index:999999!important;
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+  -webkit-tap-highlight-color:rgba(255,216,90,.25)!important;
+}
+.lab-card,
+.lab-card *{
+  -webkit-tap-highlight-color:transparent;
+}
+.lab-card::before,
+.lab-card::after{
+  pointer-events:none!important;
+}
+</style>
+</head>
+
+<body>
+
+<script id="ios-android-lab-navigation">
+(function(){
+  function goToLab(id){
+    try{
+      var all=document.querySelectorAll(".screen");
+      for(var i=0;i<all.length;i++) all[i].classList.remove("active");
+
+      var labScreen=document.getElementById("labScreen");
+      if(labScreen) labScreen.classList.add("active");
+
+      window.scrollTo(0,0);
+
+      // Give the LAB screen priority even if the original engine has an error.
+      setTimeout(function(){
+        try{
+          if(typeof window.openLab === "function"){
+            window.openLab(id);
+          }
+        }catch(err){
+          console.error("LAB engine:",err);
+        }
+      },20);
+    }catch(err){
+      console.error("LAB navigation:",err);
+    }
+    return false;
+  }
+
+  window.mobileLabEnter=goToLab;
+
+  function replaceButtons(){
+    var buttons=document.querySelectorAll(".enter-btn");
+    for(var i=0;i<buttons.length;i++){
+      var old=buttons[i];
+      var lab=old.getAttribute("data-lab");
+      var fresh=old.cloneNode(true);
+
+      fresh.type="button";
+      fresh.setAttribute("data-lab",lab);
+      fresh.style.cssText +=
+        ";position:relative!important;z-index:999999!important;" +
+        "pointer-events:auto!important;touch-action:manipulation!important;" +
+        "-webkit-user-select:none!important;user-select:none!important;";
+
+      fresh.onclick=function(e){
+        if(e){e.preventDefault();e.stopPropagation();}
+        return window.mobileLabEnter(this.getAttribute("data-lab"));
+      };
+
+      fresh.addEventListener("touchend",function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        window.mobileLabEnter(this.getAttribute("data-lab"));
+      },{passive:false});
+
+      old.parentNode.replaceChild(fresh,old);
+    }
+  }
+
+  // Run after the full document is parsed. Cloning removes all old handlers.
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",replaceButtons);
+  }else{
+    replaceButtons();
+  }
+
+  window.addEventListener("load",function(){
+    setTimeout(replaceButtons,50);
+  });
+})();
+</script>
+
+
+<div class="app">
+
+<!-- =====================================================
+START SCREEN
+===================================================== -->
+
+<section id="startScreen" class="screen start-screen active">
+
+  <div class="start-card">
+
+    <div class="start-lab">🔬</div>
+
+    <h1>DISASTER LAB</h1>
+
+    <h2>ภารกิจนักวิเคราะห์ภัยพิบัติ 3.2</h2>
+
+    <p>
+      ทดลองเหมือนนักวิทยาศาสตร์จริง
+      ตั้งสมมติฐาน เปลี่ยนตัวแปร
+      สังเกตสถานการณ์ เก็บข้อมูล
+      สร้างกราฟ เปรียบเทียบหลักฐาน
+      และใช้ข้อมูลเพื่อตัดสินใจ
+    </p>
+
+    <div class="start-features">
+      <span class="start-feature">🔮 ตั้งสมมติฐาน</span>
+      <span class="start-feature">⚙️ ปรับตัวแปร</span>
+      <span class="start-feature">🌍 จำลองสถานการณ์</span>
+      <span class="start-feature">📊 วิเคราะห์กราฟ</span>
+      <span class="start-feature">🧪 เปรียบเทียบหลักฐาน</span>
+      <span class="start-feature">🚨 ตัดสินใจ</span>
+    </div>
+
+    <a id="startGame" class="start-button" href="#selectScreen" role="button">
+      ▶ เริ่มภารกิจ
+    </a>
+
+  </div>
+
+</section>
+
+<!-- =====================================================
+MAP SCREEN
+===================================================== -->
+
+<section id="selectScreen" class="screen">
+
+  <div class="topbar">
+    <button class="nav-btn" id="homeFromSelect">
+      ← หน้าแรก
+    </button>
+
+    <div class="brand">
+      DISASTER LAB
+    </div>
+
+    <div></div>
+  </div>
+
+  <div class="select-header">
+
+    <h1>🗺️ ศูนย์บัญชาการ</h1>
+
+    <h2>เลือกห้องทดลอง</h2>
+
+    <p>
+      ทดลอง → บันทึก → เปรียบเทียบ → วิเคราะห์ → ปลดล็อกภารกิจ
+    </p>
+
+  </div>
+
+  <div class="progress-overview">
+
+    <div class="progress-node" id="node-flood">
+      🌧️ LAB 01
+    </div>
+
+    <div class="progress-node" id="node-coast">
+      🏝️ LAB 02
+    </div>
+
+    <div class="progress-node" id="node-landslide">
+      ⛰️ LAB 03
+    </div>
+
+    <div class="progress-node" id="node-quake">
+      🌎 LAB 04
+    </div>
+
+    <div class="progress-node" id="node-tsunami">
+      🌊 LAB 05
+    </div>
+
+    <div class="progress-node" id="node-quiz">
+      🧠 FINAL
+    </div>
+
+  </div>
+
+  <div class="lab-grid">
+
+    <article class="lab-card">
+
+      <div class="lab-number">
+        LAB 01
+      </div>
+
+      <div class="card-icon">
+        🌧️
+      </div>
+
+      <h3>
+        น้ำท่วม
+      </h3>
+
+      <p>
+        ทดลองปริมาณฝน ชนิดดิน
+        พืชปกคลุม ความลาดชัน
+        และการระบายน้ำ
+      </p>
+
+      <span class="tag">
+        ฝน • ดิน • พืช • น้ำ
+      </span>
+
+      <a class="enter-btn mobile-lab-link" href="?lab=flood" data-lab="flood" role="button">เข้าสู่ LAB 01 →</a>
+
+    </article>
+
+
+    <article class="lab-card">
+
+      <div class="lab-number">
+        LAB 02
+      </div>
+
+      <div class="card-icon">
+        🏝️
+      </div>
+
+      <h3>
+        การกัดเซาะชายฝั่ง
+      </h3>
+
+      <p>
+        ทดลองความแรงคลื่น ลม
+        พืชชายฝั่ง แนวป้องกัน
+        และความลาดชัน
+      </p>
+
+      <span class="tag">
+        คลื่น • ลม • ชายฝั่ง
+      </span>
+
+      <a class="enter-btn mobile-lab-link" href="?lab=coast" data-lab="coast" role="button">เข้าสู่ LAB 02 →</a>
+
+    </article>
+
+
+    <article class="lab-card">
+
+      <div class="lab-number">
+        LAB 03
+      </div>
+
+      <div class="card-icon">
+        ⛰️
+      </div>
+
+      <h3>
+        ดินถล่ม
+      </h3>
+
+      <p>
+        ทดลองฝน ความลาดชัน
+        ชนิดดิน พืชปกคลุม
+        และความอิ่มน้ำ
+      </p>
+
+      <span class="tag">
+        ฝน • ดิน • ลาดเขา
+      </span>
+
+      <a class="enter-btn mobile-lab-link" href="?lab=landslide" data-lab="landslide" role="button">เข้าสู่ LAB 03 →</a>
+
+    </article>
+
+
+    <article class="lab-card">
+
+      <div class="lab-number">
+        LAB 04
+      </div>
+
+      <div class="card-icon">
+        🌎
+      </div>
+
+      <h3>
+        แผ่นดินไหว
+      </h3>
+
+      <p>
+        ทดลองขนาด ระยะห่าง
+        สภาพดิน ความแข็งแรงอาคาร
+        และระยะเวลาการสั่น
+      </p>
+
+      <span class="tag">
+        แรงสั่น • ดิน • อาคาร
+      </span>
+
+      <a class="enter-btn mobile-lab-link" href="?lab=quake" data-lab="quake" role="button">เข้าสู่ LAB 04 →</a>
+
+    </article>
+
+
+    <article class="lab-card">
+
+      <div class="lab-number">
+        LAB 05
+      </div>
+
+      <div class="card-icon">
+        🌊
+      </div>
+
+      <h3>
+        สึนามิ
+      </h3>
+
+      <p>
+        ทดลองขนาดการรบกวน
+        ระยะห่าง พืชชายฝั่ง
+        และแนวป้องกัน
+      </p>
+
+      <span class="tag">
+        ทะเล • คลื่น • ชายฝั่ง
+      </span>
+
+      <a class="enter-btn mobile-lab-link" href="?lab=tsunami" data-lab="tsunami" role="button">เข้าสู่ LAB 05 →</a>
+
+    </article>
+
+
+    <article class="lab-card">
+
+      <div class="lab-number">
+        FINAL MISSION
+      </div>
+
+      <div class="card-icon">
+        🧠
+      </div>
+
+      <h3>
+        ภารกิจนักวิเคราะห์
+      </h3>
+
+      <p>
+        ใช้หลักฐานจากทั้ง 5 ห้องทดลอง
+        เพื่อวิเคราะห์สถานการณ์
+        ภัยพิบัติจริง
+      </p>
+
+      <span class="tag">
+        หลักฐาน • วิเคราะห์ • ตัดสินใจ
+      </span>
+
+      <a class="enter-btn mobile-lab-link" href="?lab=final" data-lab="final" role="button">เริ่ม FINAL MISSION →</a>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- =====================================================
+LAB SCREEN
+===================================================== -->
+
+<section id="labScreen" class="screen">
+
+  <div class="topbar">
+
+    <button class="nav-btn" id="backSelect">
+      ← แผนที่
+    </button>
+
+    <div class="brand">
+      DISASTER LAB
+    </div>
+
+    <button class="nav-btn" id="backHome">
+      ⌂ หน้าแรก
+    </button>
+
+  </div>
+
+
+  <div class="lab-header">
+
+    <div id="labIcon" class="lab-header-icon">
+      🌧️
+    </div>
+
+    <h1 id="labTitle">
+      LAB
+    </h1>
+
+    <p id="labSubtitle"></p>
+
+  </div>
+
+
+  <div class="mission-box">
+
+    <div class="mission-title">
+      🔬 ภารกิจนักวิเคราะห์
+    </div>
+
+    <div id="missionText" class="mission-text"></div>
+
+  </div>
+
+
+  <div class="lab-layout">
+
+    <!-- LEFT PANEL -->
+
+    <section class="panel">
+
+      <div class="panel-title">
+        🧠 01 ตั้งสมมติฐาน
+      </div>
+
+      <div class="hypothesis">
+
+        <div class="hypothesis-title">
+          นักวิทยาศาสตร์น้อยถามว่า...
+        </div>
+
+        <div
+          id="hypothesisQuestion"
+          class="hypothesis-question">
+        </div>
+
+        <div
+          id="hypothesisOptions"
+          class="hypothesis-options">
+        </div>
+
+        <div
+          id="hypothesisResult"
+          class="hypothesis-result">
+        </div>
+
+      </div>
+
+
+      <div class="panel-title">
+        ⚙️ 02 ปรับตัวแปร
+      </div>
+
+      <div id="controls"></div>
+
+
+      <button
+        id="startSimulation"
+        class="primary-btn">
+        🔬 ทดลองและดูผล
+      </button>
+
+
+      <button
+        id="saveExperiment"
+        class="compare-btn">
+        📌 บันทึกผลการทดลอง
+      </button>
+
+
+      <button
+        id="resetSimulation"
+        class="secondary-btn">
+        ↻ คืนค่าการทดลอง
+      </button>
+
+
+      <button
+        id="completeLabButton"
+        class="primary-btn"
+        style="margin-top:8px">
+        🏆 จบ LAB และสร้างรายงาน
+      </button>
+
+
+      <div
+        class="info-box"
+        style="margin-top:10px">
+
+        <h3>
+          💡 วิธีทดลอง
+        </h3>
+
+        <p id="method"></p>
+
+      </div>
+
+    </section>
+
+
+    <!-- CENTER PANEL -->
+
+    <section class="panel">
+
+      <div class="panel-title">
+        🌍 03 สถานการณ์จำลอง
+      </div>
+
+
+      <div id="scene" class="scene"></div>
+
+
+      <div class="metrics">
+
+        <div class="metric">
+
+          <small id="mLabel1">
+            ระดับ
+          </small>
+
+          <strong id="m1">
+            0
+          </strong>
+
+        </div>
+
+
+        <div class="metric">
+
+          <small id="mLabel2">
+            ตัวชี้วัด
+          </small>
+
+          <strong id="m2">
+            0%
+          </strong>
+
+        </div>
+
+
+        <div class="metric">
+
+          <small id="mLabel3">
+            พื้นที่กระทบ
+          </small>
+
+          <strong id="m3">
+            0%
+          </strong>
+
+        </div>
+
+
+        <div class="metric">
+
+          <small id="mLabel4">
+            ปัจจัย
+          </small>
+
+          <strong id="m4">
+            0%
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <div class="graph-box">
+
+        <div class="graph-title">
+          📈 กราฟผลการทดลอง
+        </div>
+
+        <canvas
+          id="experimentGraph"
+          width="700"
+          height="230">
+        </canvas>
+
+      </div>
+
+    </section>
+
+
+    <!-- RIGHT PANEL -->
+
+    <section class="panel right-panel">
+
+      <div class="panel-title">
+        📊 04 ผลการวิเคราะห์
+      </div>
+
+
+      <div id="riskCard" class="risk low">
+
+        <div class="risk-title">
+          ดัชนีความเสี่ยง
+        </div>
+
+        <div
+          id="riskNumber"
+          class="risk-number">
+          0 / 100
+        </div>
+
+        <div
+          id="riskName"
+          class="risk-name">
+          ต่ำ
+        </div>
+
+      </div>
+
+
+      <div class="bar-box">
+
+        <div class="bar-title">
+
+          <span>
+            ระดับความเสี่ยง
+          </span>
+
+          <span id="riskPercent">
+            0%
+          </span>
+
+        </div>
+
+        <div class="bar">
+
+          <div
+            id="riskBar"
+            class="bar-fill">
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="info-box">
+
+        <h3>
+          🌍 สถานการณ์ที่เกิดขึ้น
+        </h3>
+
+        <p id="situation">
+          รอการทดลอง...
+        </p>
+
+      </div>
+
+
+      <div class="info-box">
+
+        <h3>
+          📍 พื้นที่ได้รับผลกระทบ
+        </h3>
+
+        <div
+          id="areas"
+          class="area-list">
+        </div>
+
+      </div>
+
+
+      <div class="info-box">
+
+        <h3>
+          ⚠️ ผลกระทบ
+        </h3>
+
+        <p id="impact">
+          ยังไม่มีผลกระทบ
+        </p>
+
+      </div>
+
+
+      <div class="info-box">
+
+        <h3>
+          🔎 ข้อค้นพบจากหลักฐาน
+        </h3>
+
+        <p id="observation">
+          เปลี่ยนตัวแปรแล้วทดลอง
+          เพื่อค้นหาความสัมพันธ์
+        </p>
+
+      </div>
+
+
+      <div class="history-box">
+
+        <div class="history-title">
+          🧪 ประวัติการทดลอง
+        </div>
+
+        <div id="history"></div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- COMPARE -->
+
+  <div
+    id="comparePanel"
+    class="compare-panel">
+
+    <div class="compare-title">
+      🔬 เปรียบเทียบการทดลอง
+    </div>
+
+    <div class="compare-grid">
+
+      <div class="compare-card">
+
+        <h4>
+          🧪 ครั้งที่ 1
+        </h4>
+
+        <p id="compareOne">
+          ยังไม่มีข้อมูล
+        </p>
+
+      </div>
+
+
+      <div class="compare-card">
+
+        <h4>
+          🧪 ครั้งที่ 2
+        </h4>
+
+        <p id="compareTwo">
+          ยังไม่มีข้อมูล
+        </p>
+
+      </div>
+
+    </div>
+
+    <div
+      id="compareResult"
+      class="compare-result">
+      รอการทดลอง 2 ครั้ง
+      เพื่อวิเคราะห์ความแตกต่าง
+    </div>
+
+  </div>
+
+
+  <!-- EVIDENCE -->
+
+  <div class="evidence-panel">
+
+    <div class="evidence-title">
+      🧠 05 หลักฐาน → วิเคราะห์ → ข้อสรุป
+    </div>
+
+    <div class="evidence-grid">
+
+      <div class="evidence-card">
+
+        <h4>
+          📌 หลักฐาน
+        </h4>
+
+        <p id="evidenceText">
+          ทดลองอย่างน้อย 2 ครั้ง
+          เพื่อสร้างหลักฐาน
+        </p>
+
+      </div>
+
+
+      <div class="evidence-card">
+
+        <h4>
+          🔎 การวิเคราะห์
+        </h4>
+
+        <p id="analysisText">
+          ยังไม่มีข้อมูลเพียงพอ
+        </p>
+
+      </div>
+
+
+      <div class="evidence-card">
+
+        <h4>
+          ✅ ข้อสรุป
+        </h4>
+
+        <p id="conclusionText">
+          เปลี่ยนตัวแปรหนึ่งตัว
+          แล้วทดลองซ้ำ
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+REPORT SCREEN
+===================================================== -->
+
+<section id="reportScreen" class="screen">
+
+  <div class="topbar">
+
+    <button class="nav-btn" id="reportMap">
+      ← กลับแผนที่
+    </button>
+
+    <div class="brand">
+      DISASTER LAB
+    </div>
+
+    <div></div>
+
+  </div>
+
+
+  <div class="report-screen">
+
+    <div class="report-card">
+
+      <div class="report-head">
+
+        <div
+          id="reportIcon"
+          class="report-head-icon">
+          🏆
+        </div>
+
+        <h1>
+          LAB REPORT
+        </h1>
+
+        <p id="reportSubtitle">
+          รายงานผลการทดลอง
+        </p>
+
+      </div>
+
+
+      <div class="report-score">
+
+        <div class="big-score">
+
+          <strong id="reportRisk">
+            0
+          </strong>
+
+          <span>
+            ดัชนีความเสี่ยง
+          </span>
+
+        </div>
+
+
+        <div class="big-score">
+
+          <strong id="reportExperiments">
+            0
+          </strong>
+
+          <span>
+            จำนวนการทดลอง
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="score-board">
+
+        <div class="score-item">
+
+          <strong id="scoreHypothesis">
+            0
+          </strong>
+
+          <small>
+            ตั้งสมมติฐาน
+          </small>
+
+        </div>
+
+
+        <div class="score-item">
+
+          <strong id="scoreExperiment">
+            0
+          </strong>
+
+          <small>
+            การทดลอง
+          </small>
+
+        </div>
+
+
+        <div class="score-item">
+
+          <strong id="scoreAnalysis">
+            0
+          </strong>
+
+          <small>
+            วิเคราะห์ข้อมูล
+          </small>
+
+        </div>
+
+
+        <div class="score-item">
+
+          <strong id="scoreDecision">
+            0
+          </strong>
+
+          <small>
+            ตัดสินใจ
+          </small>
+
+        </div>
+
+      </div>
+
+
+      <div class="report-sections">
+
+        <div class="report-section">
+
+          <h3>
+            🔮 สมมติฐาน
+          </h3>
+
+          <p id="reportHypothesis">
+            -
+          </p>
+
+        </div>
+
+
+        <div class="report-section">
+
+          <h3>
+            ⚙️ ตัวแปรสำคัญ
+          </h3>
+
+          <p id="reportVariables">
+            -
+          </p>
+
+        </div>
+
+
+        <div class="report-section">
+
+          <h3>
+            📊 ผลการทดลอง
+          </h3>
+
+          <p id="reportResult">
+            -
+          </p>
+
+        </div>
+
+
+        <div class="report-section">
+
+          <h3>
+            🌍 ผลกระทบ
+          </h3>
+
+          <p id="reportImpact">
+            -
+          </p>
+
+        </div>
+
+
+        <div class="report-discovery">
+
+          <h3>
+            💡 ข้อค้นพบจากหลักฐาน
+          </h3>
+
+          <p id="reportDiscovery">
+            -
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="report-buttons">
+
+        <button id="repeatLab">
+          🔁 ทดลองอีกครั้ง
+        </button>
+
+        <button id="nextLab">
+          ➡️ ไป LAB ถัดไป
+        </button>
+
+        <button
+          id="reportMap2"
+          class="dark">
+          🗺️ กลับแผนที่
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+FINAL SCREEN
+===================================================== -->
+
+<section id="finalScreen" class="screen">
+
+  <div class="topbar">
+
+    <button class="nav-btn" id="finalBack">
+      ← แผนที่
+    </button>
+
+    <div class="brand">
+      DISASTER LAB
+    </div>
+
+    <button class="nav-btn" id="finalHome">
+      ⌂ หน้าแรก
+    </button>
+
+  </div>
+
+
+  <div class="final-card">
+
+    <div id="finalQuestionArea">
+
+      <div class="final-header">
+
+        <div class="icon">
+          🧠
+        </div>
+
+        <h1>
+          FINAL MISSION
+        </h1>
+
+        <p>
+          ภารกิจนักวิเคราะห์ภัยพิบัติ
+        </p>
+
+      </div>
+
+
+      <div class="final-situation">
+
+        <strong>
+          🚨 สถานการณ์ฉุกเฉิน
+        </strong>
+
+        <br><br>
+
+        ชุมชนแห่งหนึ่งตั้งอยู่ใกล้แม่น้ำ
+        และเชิงเขา ฝนตกหนักต่อเนื่องหลายชั่วโมง
+        ระดับน้ำในแม่น้ำเพิ่มขึ้น
+        และพบรอยร้าวบริเวณลาดเขา
+        เจ้าหน้าที่รายงานว่า
+        พื้นที่บางส่วนเริ่มมีน้ำไหลบ่าเข้าสู่ชุมชน
+        นักวิเคราะห์ต้องใช้หลักฐานจากห้องทดลอง
+        เพื่อวางแผนรับมือ
+
+      </div>
+
+
+      <div
+        id="finalQuestion"
+        class="final-question">
+      </div>
+
+
+      <div
+        id="finalOptions"
+        class="final-options">
+      </div>
+
+
+      <div
+        id="finalFeedback"
+        class="final-feedback">
+
+        เลือกคำตอบโดยใช้หลักฐาน
+        ทางวิทยาศาสตร์
+
+      </div>
+
+
+      <button
+        id="finalNext"
+        class="final-next">
+
+        ภารกิจถัดไป →
+
+      </button>
+
+    </div>
+
+
+    <div
+      id="finalComplete"
+      class="final-complete">
+
+      <div class="icon">
+        🏆
+      </div>
+
+      <h2>
+        ภารกิจสำเร็จ!
+      </h2>
+
+      <p>
+        คุณสามารถใช้หลักฐานจากการทดลอง
+        เพื่อวิเคราะห์สถานการณ์ภัยพิบัติ
+        และตัดสินใจอย่างมีเหตุผลได้
+      </p>
+
+      <div
+        class="score"
+        id="finalMissionScore">
+        0 / 5
+      </div>
+
+      <button
+        class="start-button"
+        id="finalToMap">
+
+        🗺️ กลับศูนย์บัญชาการ
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+</div>
+
+
+<!-- =====================================================
+EVENT OVERLAY
+===================================================== -->
+
+<div
+  id="eventOverlay"
+  class="event-overlay">
+
+  <div class="event-card">
+
+    <div
+      id="eventIcon"
+      class="event-icon">
+      🚨
+    </div>
+
+    <h2 id="eventTitle">
+      เหตุการณ์ฉุกเฉิน
+    </h2>
+
+    <p id="eventText"></p>
+
+    <div
+      id="eventChoices"
+      class="event-choices">
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+DISASTER LAB 3.2
+LAB DATA
+===================================================== */
+
+const LABS={
+
+  /* ===================================================
+  FLOOD
+  =================================================== */
+
+  flood:{
+
+    icon:"🌧️",
+
+    title:"LAB 01 : น้ำท่วม",
+
+    subtitle:
+      "ฝน ดิน พืช ความลาดชัน และการระบายน้ำ",
+
+    mission:
+      "ทดลองว่าปัจจัยต่าง ๆ ทำให้ปริมาณน้ำไหลบ่า ระดับน้ำ และพื้นที่น้ำท่วมเปลี่ยนไปอย่างไร",
+
+    method:
+      "ตั้งสมมติฐาน → ทดลองครั้งที่ 1 → บันทึก → เปลี่ยนตัวแปรหนึ่งตัว → ทดลองครั้งที่ 2 → เปรียบเทียบหลักฐาน",
+
+    hypothesis:{
+
+      question:
+        "ถ้าเพิ่มปริมาณน้ำฝน แต่ปัจจัยอื่นเท่าเดิม นักเรียนคาดว่าจะเกิดอะไรขึ้น?",
+
+      options:[
+        "ระดับน้ำลดลง",
+        "ระดับน้ำสูงขึ้นและพื้นที่น้ำท่วมเพิ่มขึ้น",
+        "ระดับน้ำไม่เปลี่ยนแปลง",
+        "ดินเปลี่ยนชนิด"
+      ],
+
+      answer:1
+
+    },
+
+    controls:[
+
+      {
+        id:"rain",
+        name:"🌧️ ปริมาณน้ำฝน",
+        type:"range",
+        min:0,
+        max:120,
+        step:1,
+        value:50,
+        unit:"มม.",
+        hint:
+          "ฝนมาก → น้ำเข้าสู่พื้นที่มากขึ้น"
+      },
+
+      {
+        id:"soil",
+        name:"🪨 ชนิดดิน",
+        type:"select",
+        value:"loam",
+
+        options:[
+          ["clay","ดินเหนียว — ซึมน้ำช้า"],
+          ["loam","ดินร่วน — ซึมน้ำปานกลาง"],
+          ["sand","ดินทราย — ระบายน้ำได้ดี"]
+        ],
+
+        hint:
+          "ดินต่างชนิดมีการซึมน้ำต่างกัน"
+      },
+
+      {
+        id:"vegetation",
+        name:"🌳 พืชปกคลุม",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:50,
+        unit:"%",
+        hint:
+          "พืชช่วยชะลอน้ำและเพิ่มการซึม"
+      },
+
+      {
+        id:"slope",
+        name:"🏔️ ความลาดชัน",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:50,
+        unit:"%",
+        hint:
+          "ลาดชันมาก → น้ำไหลเร็วขึ้น"
+      },
+
+      {
+        id:"drainage",
+        name:"🚰 การระบายน้ำ",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:50,
+        unit:"%",
+        hint:
+          "ระบายน้ำดี → น้ำสะสมน้อยลง"
+      }
+
+    ]
+
+  },
+
+
+  /* ===================================================
+  COAST
+  =================================================== */
+
+  coast:{
+
+    icon:"🏝️",
+
+    title:"LAB 02 : การกัดเซาะชายฝั่ง",
+
+    subtitle:
+      "คลื่น ลม พืช แนวป้องกัน และรูปร่างชายฝั่ง",
+
+    mission:
+      "ทดลองว่าพลังงานคลื่นและปัจจัยป้องกันชายฝั่งทำให้การกัดเซาะเปลี่ยนแปลงอย่างไร",
+
+    method:
+      "ตั้งสมมติฐาน → ทดลอง → บันทึก → เปลี่ยนตัวแปรหนึ่งตัว → ทดลองซ้ำ → วิเคราะห์การกัดเซาะ",
+
+    hypothesis:{
+
+      question:
+        "ถ้าเพิ่มความแรงของคลื่น นักเรียนคาดว่าจะเกิดอะไรขึ้น?",
+
+      options:[
+        "การกัดเซาะลดลง",
+        "ชายหาดกว้างขึ้น",
+        "ชายหาดถอยและการกัดเซาะเพิ่มขึ้น",
+        "คลื่นหยุด"
+      ],
+
+      answer:2
+
+    },
+
+    controls:[
+
+      {
+        id:"wave",
+        name:"🌊 ความแรงคลื่น",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:55,
+        unit:"%",
+        hint:
+          "คลื่นแรง → พลังงานกระทบชายฝั่งเพิ่ม"
+      },
+
+      {
+        id:"wind",
+        name:"💨 ความแรงลม",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:50,
+        unit:"%",
+        hint:
+          "ลมแรงสามารถเพิ่มพลังงานของคลื่น"
+      },
+
+      {
+        id:"plants",
+        name:"🌿 พืชชายฝั่ง",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:40,
+        unit:"%",
+        hint:
+          "รากพืชช่วยยึดตะกอน"
+      },
+
+      {
+        id:"barrier",
+        name:"🧱 แนวป้องกัน",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:30,
+        unit:"%",
+        hint:
+          "ช่วยลดพลังงานคลื่นบางส่วน"
+      },
+
+      {
+        id:"coastSlope",
+        name:"📐 ความลาดชัน",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:35,
+        unit:"%",
+        hint:
+          "รูปร่างชายฝั่งมีผลต่อการรับพลังงาน"
+      }
+
+    ]
+
+  },
+
+
+  /* ===================================================
+  LANDSLIDE
+  =================================================== */
+
+  landslide:{
+
+    icon:"⛰️",
+
+    title:"LAB 03 : ดินถล่ม",
+
+    subtitle:
+      "ฝน ความลาดชัน ชนิดดิน พืช และน้ำในดิน",
+
+    mission:
+      "ทดลองว่าปริมาณน้ำในดินและความลาดชันส่งผลต่อเสถียรภาพของลาดเขาอย่างไร",
+
+    method:
+      "ตั้งสมมติฐาน → เพิ่มฝน → บันทึก → เปลี่ยนความลาดชันหรือพืช → ทดลองซ้ำ → วิเคราะห์",
+
+    hypothesis:{
+
+      question:
+        "ถ้าฝนตกหนักต่อเนื่องบนพื้นที่ลาดชัน นักเรียนคาดว่าจะเกิดอะไรขึ้น?",
+
+      options:[
+        "ลาดเขามั่นคงขึ้น",
+        "น้ำในดินเพิ่มและความเสี่ยงดินถล่มสูงขึ้น",
+        "รอยร้าวหายไป",
+        "ความลาดชันลดลง"
+      ],
+
+      answer:1
+
+    },
+
+    controls:[
+
+      {
+        id:"slideRain",
+        name:"🌧️ ปริมาณน้ำฝน",
+        type:"range",
+        min:0,
+        max:120,
+        step:1,
+        value:55,
+        unit:"มม.",
+        hint:
+          "ฝนมาก → น้ำสะสมในดินมากขึ้น"
+      },
+
+      {
+        id:"slideSlope",
+        name:"🏔️ ความลาดชัน",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:65,
+        unit:"%",
+        hint:
+          "ลาดชันมาก → เสถียรภาพลดลง"
+      },
+
+      {
+        id:"slideSoil",
+        name:"🪨 ชนิดดิน",
+        type:"select",
+        value:"loam",
+
+        options:[
+          ["clay","ดินเหนียว — อุ้มน้ำมาก"],
+          ["loam","ดินร่วน — ปานกลาง"],
+          ["sand","ดินทราย — ระบายน้ำเร็ว"]
+        ],
+
+        hint:
+          "ชนิดดินมีผลต่อการอุ้มน้ำ"
+      },
+
+      {
+        id:"plantsSlide",
+        name:"🌳 พืชปกคลุม",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:45,
+        unit:"%",
+        hint:
+          "รากพืชช่วยยึดดิน"
+      },
+
+      {
+        id:"saturation",
+        name:"💧 ความอิ่มน้ำเริ่มต้น",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:30,
+        unit:"%",
+        hint:
+          "อิ่มน้ำมาก → รับน้ำเพิ่มได้น้อย"
+      }
+
+    ]
+
+  },
+
+
+  /* ===================================================
+  EARTHQUAKE
+  =================================================== */
+
+  quake:{
+
+    icon:"🌎",
+
+    title:"LAB 04 : แผ่นดินไหว",
+
+    subtitle:
+      "ขนาด ระยะห่าง สภาพดิน อาคาร และระยะเวลาการสั่น",
+
+    mission:
+      "ทดลองว่าปัจจัยใดทำให้แรงสั่นสะเทือนและความเสียหายของอาคารเพิ่มขึ้นหรือลดลง",
+
+    method:
+      "ตั้งสมมติฐาน → เพิ่มขนาด → บันทึก → เปลี่ยนสภาพดินหรืออาคาร → ทดลองซ้ำ → วิเคราะห์",
+
+    hypothesis:{
+
+      question:
+        "ถ้าอาคารอยู่บนดินอ่อน นักเรียนคาดว่าจะได้รับแรงสั่นอย่างไร?",
+
+      options:[
+        "แรงสั่นลดลงเสมอ",
+        "อาจได้รับแรงสั่นมากขึ้น",
+        "พื้นดินไม่มีผล",
+        "อาคารแข็งแรงขึ้นเอง"
+      ],
+
+      answer:1
+
+    },
+
+    controls:[
+
+      {
+        id:"magnitude",
+        name:"📈 ขนาดแผ่นดินไหว",
+        type:"range",
+        min:3,
+        max:9,
+        step:.1,
+        value:5.5,
+        unit:"",
+        hint:
+          "ขนาดมาก → พลังงานที่ปลดปล่อยมากขึ้น"
+      },
+
+      {
+        id:"distance",
+        name:"📍 ระยะห่าง",
+        type:"range",
+        min:5,
+        max:100,
+        step:1,
+        value:35,
+        unit:"กม.",
+        hint:
+          "โดยทั่วไปยิ่งใกล้ยิ่งได้รับแรงสั่นมาก"
+      },
+
+      {
+        id:"quakeSoil",
+        name:"🪨 สภาพพื้นดิน",
+        type:"select",
+        value:"firm",
+
+        options:[
+          ["soft","ดินอ่อน"],
+          ["firm","ดินแน่น"],
+          ["rock","หิน / ดินแข็ง"]
+        ],
+
+        hint:
+          "ดินอ่อนสามารถขยายแรงสั่นได้มากกว่า"
+      },
+
+      {
+        id:"building",
+        name:"🏢 ความแข็งแรงอาคาร",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:55,
+        unit:"%",
+        hint:
+          "อาคารแข็งแรง → ความเสียหายลดลง"
+      },
+
+      {
+        id:"duration",
+        name:"⏱️ ระยะเวลาการสั่น",
+        type:"range",
+        min:10,
+        max:100,
+        step:1,
+        value:40,
+        unit:"วินาที",
+        hint:
+          "สั่นนาน → ความเสียหายสะสมมากขึ้น"
+      }
+
+    ]
+
+  },
+
+
+  /* ===================================================
+  TSUNAMI
+  =================================================== */
+
+  tsunami:{
+
+    icon:"🌊",
+
+    title:"LAB 05 : สึนามิ",
+
+    subtitle:
+      "การรบกวนใต้ทะเล ระยะทาง คลื่น และแนวป้องกัน",
+
+    mission:
+      "ทดลองว่าการรบกวนใต้ทะเลและปัจจัยชายฝั่งมีผลต่อการรุกล้ำของคลื่นอย่างไร",
+
+    method:
+      "ตั้งสมมติฐาน → เพิ่มขนาดการรบกวน → บันทึก → เปลี่ยนระยะทางหรือแนวป้องกัน → วิเคราะห์",
+
+    hypothesis:{
+
+      question:
+        "ถ้าการรบกวนใต้ทะเลมีขนาดมากขึ้น นักเรียนคาดว่าจะเกิดอะไรขึ้น?",
+
+      options:[
+        "คลื่นมีพลังงานมากขึ้น",
+        "ทะเลสงบลง",
+        "คลื่นหายไป",
+        "ชายฝั่งสูงขึ้น"
+      ],
+
+      answer:0
+
+    },
+
+    controls:[
+
+      {
+        id:"tsuMagnitude",
+        name:"🌎 ขนาดการรบกวน",
+        type:"range",
+        min:5,
+        max:9,
+        step:.1,
+        value:7,
+        unit:"",
+        hint:
+          "การรบกวนมากมีโอกาสสร้างคลื่นใหญ่"
+      },
+
+      {
+        id:"depth",
+        name:"🌊 ความลึกแหล่งกำเนิด",
+        type:"range",
+        min:10,
+        max:100,
+        step:1,
+        value:60,
+        unit:"%",
+        hint:
+          "ความลึกมีผลต่อพฤติกรรมของคลื่น"
+      },
+
+      {
+        id:"distanceTsu",
+        name:"📍 ระยะห่าง",
+        type:"range",
+        min:5,
+        max:100,
+        step:1,
+        value:45,
+        unit:"กม.",
+        hint:
+          "ระยะทางมากขึ้นโดยทั่วไปพลังงานลดลง"
+      },
+
+      {
+        id:"tsuPlants",
+        name:"🌿 พืชชายฝั่ง",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:35,
+        unit:"%",
+        hint:
+          "พืชช่วยชะลอการไหลได้บางส่วน"
+      },
+
+      {
+        id:"tsuBarrier",
+        name:"🧱 แนวป้องกัน",
+        type:"range",
+        min:0,
+        max:100,
+        step:1,
+        value:20,
+        unit:"%",
+        hint:
+          "ช่วยลดการรุกล้ำบางส่วน"
+      }
+
+    ]
+
+  }
+
+};
+
+
+/* =====================================================
+STATE
+===================================================== */
+
+let currentLab=null;
+
+let hypothesisChosen=false;
+
+let started=false;
+
+let experiments=[];
+
+let currentResult=null;
+
+let completedLabs={
+  flood:false,
+  coast:false,
+  landslide:false,
+  quake:false,
+  tsunami:false,
+  quiz:false
+};
+
+let analystScores={
+  hypothesis:0,
+  experiment:0,
+  analysis:0,
+  decision:0
+};
+
+let finalIndex=0;
+
+let finalScore=0;
+
+let finalAnswered=false;
+
+
+/* =====================================================
+HELPERS
+===================================================== */
+
+const $=id=>document.getElementById(id);
+
+function showScreen(id){
+
+  document
+    .querySelectorAll(".screen")
+    .forEach(s=>s.classList.remove("active"));
+
+  $(id).classList.add("active");
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+function clamp(v,min,max){
+
+  return Math.max(
+    min,
+    Math.min(max,v)
+  );
+
+}
+
+function percent(v){
+
+  return Math.round(v)+"%";
+
+}
+
+function updateMapProgress(){
+
+  Object.keys(completedLabs).forEach(id=>{
+
+    const node=$("node-"+id);
+
+    if(node){
+
+      node.classList.toggle(
+        "done",
+        completedLabs[id]
+      );
+
+    }
+
+  });
+
+}
+
+
+/* =====================================================
+OPEN LAB
+===================================================== */
+
+function openLab(id){
+
+  if(id==="final"){
+
+    startFinalMission();
+
+    return;
+
+  }
+
+  /* สำคัญสำหรับ iOS / Android:
+     เปลี่ยนหน้า LAB ก่อน แล้วค่อยสร้างเนื้อหาภายใน
+     เพื่อไม่ให้ข้อผิดพลาดของฉาก/กราฟขัดขวางการเปิด LAB */
+  currentLab=id;
+  hypothesisChosen=false;
+  started=false;
+  experiments=[];
+  currentResult=null;
+
+  showScreen("labScreen");
+
+  const lab=LABS[id];
+
+  if(!lab){
+    alert("ไม่พบข้อมูลห้องทดลองนี้");
+    showScreen("selectScreen");
+    return;
+  }
+
+  try{
+    $("labIcon").textContent=lab.icon;
+    $("labTitle").textContent=lab.title;
+    $("labSubtitle").textContent=lab.subtitle;
+    $("missionText").textContent=lab.mission;
+    $("method").textContent=lab.method;
+
+    renderHypothesis();
+    renderControls();
+    createScene();
+    resetResults();
+  }catch(error){
+    console.error("DISASTER LAB openLab error:",error);
+    /* ให้ผู้ใช้ยังอยู่ใน LAB ได้ แม้ส่วนแสดงผลบางชิ้นมีปัญหา */
+  }
+
+}
+
+
+/* =====================================================
+HYPOTHESIS
+===================================================== */
+
+function renderHypothesis(){
+
+  const h=LABS[currentLab].hypothesis;
+
+  $("hypothesisQuestion").textContent=
+    h.question;
+
+  const box=$("hypothesisOptions");
+
+  box.innerHTML="";
+
+  h.options.forEach((option,index)=>{
+
+    const btn=document.createElement("button");
+
+    btn.className="hypothesis-option";
+
+    btn.textContent=
+      String.fromCharCode(65+index)+
+      ". "+
+      option;
+
+    btn.onclick=()=>{
+
+      if(hypothesisChosen)return;
+
+      hypothesisChosen=true;
+
+      document
+        .querySelectorAll(".hypothesis-option")
+        .forEach(x=>{
+          x.disabled=true;
+        });
+
+      btn.classList.add("selected");
+
+      const result=$("hypothesisResult");
+
+      result.className=
+        "hypothesis-result show";
+
+      if(index===h.answer){
+
+        analystScores.hypothesis+=10;
+
+        result.classList.add("correct");
+
+        result.innerHTML=
+          "✓ <strong>สมมติฐานมีเหตุผล</strong><br>"+
+          "ใช้การทดลองตรวจสอบด้วยหลักฐานจริง";
+
+      }else{
+
+        result.classList.add("wrong");
+
+        result.innerHTML=
+          "🔎 <strong>ต้องใช้ข้อมูลตรวจสอบ</strong><br>"+
+          "อย่าเพิ่งสรุปจากคำตอบเพียงอย่างเดียว";
+
+      }
+
+    };
+
+    box.appendChild(btn);
+
+  });
+
+}
+
+
+/* =====================================================
+CONTROLS
+===================================================== */
+
+function renderControls(){
+
+  const box=$("controls");
+
+  box.innerHTML="";
+
+  LABS[currentLab].controls.forEach(control=>{
+
+    const wrap=document.createElement("div");
+
+    wrap.className="control";
+
+    if(control.type==="range"){
+
+      wrap.innerHTML=`
+
+        <div class="control-head">
+
+          <span class="control-name">
+            ${control.name}
+          </span>
+
+          <span
+            id="${control.id}Value"
+            class="control-value">
+
+            ${control.value}
+            ${control.unit?" "+control.unit:""}
+
+          </span>
+
+        </div>
+
+        <input
+          id="${control.id}"
+          type="range"
+          min="${control.min}"
+          max="${control.max}"
+          step="${control.step}"
+          value="${control.value}">
+
+        <div class="control-hint">
+          ${control.hint}
+        </div>
+
+      `;
+
+    }else{
+
+      let options="";
+
+      control.options.forEach(o=>{
+
+        options+=`
+
+          <option
+            value="${o[0]}"
+            ${o[0]===control.value?"selected":""}>
+
+            ${o[1]}
+
+          </option>
+
+        `;
+
+      });
+
+      wrap.innerHTML=`
+
+        <div class="control-head">
+
+          <span class="control-name">
+            ${control.name}
+          </span>
+
+        </div>
+
+        <select id="${control.id}">
+          ${options}
+        </select>
+
+        <div class="control-hint">
+          ${control.hint}
+        </div>
+
+      `;
+
+    }
+
+    box.appendChild(wrap);
+
+  });
+
+
+  LABS[currentLab].controls.forEach(control=>{
+
+    const el=$(control.id);
+
+    el.addEventListener(
+      "input",
+      ()=>{
+        updateLabel(control);
+      }
+    );
+
+    el.addEventListener(
+      "change",
+      ()=>{
+        updateLabel(control);
+      }
+    );
+
+  });
+
+}
+
+
+function updateLabel(control){
+
+  if(control.type!=="range")return;
+
+  $(control.id+"Value").textContent=
+    $(control.id).value+
+    (control.unit?
+      " "+control.unit:
+      "");
+
+}
+
+
+/* =====================================================
+SCENE CREATION
+===================================================== */
+
+function createScene(){
+
+  const scene=$("scene");
+
+  scene.innerHTML="";
+
+
+  /* FLOOD */
+
+  if(currentLab==="flood"){
+
+    scene.innerHTML=`
+
+      <div class="sky"></div>
+
+      <div class="sun"></div>
+
+      <div class="cloud c1"></div>
+
+      <div class="cloud c2"></div>
+
+      <div
+        id="rainLayer"
+        class="rain-layer">
+      </div>
+
+      <div
+        id="rainDarken"
+        class="rain-darken">
+      </div>
+
+      <div class="flood-hill"></div>
+
+      <div class="flood-ground"></div>
+
+      <div class="flood-road"></div>
+
+      <div class="tree t1"></div>
+
+      <div class="tree t2"></div>
+
+      <div class="tree t3"></div>
+
+      <div
+        id="floodHouse"
+        class="house">
+
+        <div class="window w1"></div>
+
+        <div class="window w2"></div>
+
+      </div>
+
+      <div
+        id="water"
+        class="water">
+      </div>
+
+    `;
+
+    createRain();
+
+  }
+
+
+  /* COAST */
+
+  else if(currentLab==="coast"){
+
+    scene.innerHTML=`
+
+      <div class="sky"></div>
+
+      <div class="sun"></div>
+
+      <div class="cloud c1"></div>
+
+      <div class="coast-sea"></div>
+
+      <div
+        id="coastSand"
+        class="coast-sand">
+      </div>
+
+      <div
+        id="coastCliff"
+        class="coast-cliff">
+      </div>
+
+      <div
+        id="coastWave"
+        class="wave">
+      </div>
+
+      <div
+        id="waveLines"
+        class="wave-lines">
+      </div>
+
+      <div class="tree t1"></div>
+
+      <div class="tree t2"></div>
+
+      <div
+        id="coastHouse"
+        class="house">
+
+        <div class="window w1"></div>
+
+        <div class="window w2"></div>
+
+      </div>
+
+    `;
+
+  }
+
+
+  /* LANDSLIDE */
+
+  else if(currentLab==="landslide"){
+
+    scene.innerHTML=`
+
+      <div
+        id="landSky"
+        class="sky">
+      </div>
+
+      <div class="cloud c1"></div>
+
+      <div
+        id="landMountain"
+        class="landslide-mountain">
+      </div>
+
+      <div class="slide-soil"></div>
+
+      <div
+        id="slideMass"
+        class="slide-mass">
+      </div>
+
+      <div
+        id="crack1"
+        class="crack c1">
+      </div>
+
+      <div
+        id="crack2"
+        class="crack c2">
+      </div>
+
+      <div class="tree t1"></div>
+
+      <div class="tree t2"></div>
+
+    `;
+
+  }
+
+
+  /* EARTHQUAKE */
+
+  else if(currentLab==="quake"){
+
+    scene.innerHTML=`
+
+      <div class="sky"></div>
+
+      <div class="quake-ground"></div>
+
+      <div class="quake-road"></div>
+
+      <div
+        id="city1"
+        class="city c1">
+      </div>
+
+      <div
+        id="city2"
+        class="city c2">
+      </div>
+
+      <div
+        id="city3"
+        class="city c3">
+      </div>
+
+      <div
+        id="quakeCrack"
+        class="quake-crack">
+      </div>
+
+    `;
+
+  }
+
+
+  /* TSUNAMI */
+
+  else if(currentLab==="tsunami"){
+
+    scene.innerHTML=`
+
+      <div class="tsunami-sea"></div>
+
+      <div class="sun"></div>
+
+      <div
+        id="tsunamiWave"
+        class="tsunami-wave">
+      </div>
+
+      <div
+        id="tsunamiFoam"
+        class="tsunami-foam">
+      </div>
+
+      <div class="tree t1"></div>
+
+      <div
+        id="tsunamiHouse"
+        class="house"
+        style="
+          left:18%;
+          right:auto;
+          bottom:20%;
+        ">
+
+        <div class="window w1"></div>
+
+        <div class="window w2"></div>
+
+      </div>
+
+    `;
+
+  }
+
+}
+
+
+/* =====================================================
+RAIN
+===================================================== */
+
+function createRain(){
+
+  const layer=$("rainLayer");
+
+  if(!layer)return;
+
+  for(let i=0;i<150;i++){
+
+    const drop=document.createElement("span");
+
+    drop.className="rain-drop";
+
+    drop.style.left=
+      Math.random()*100+"%";
+
+    drop.style.animationDuration=
+      (.3+Math.random()*.65)+"s";
+
+    drop.style.animationDelay=
+      (-Math.random()*2)+"s";
+
+    drop.style.opacity=
+      .25+Math.random()*.75;
+
+    drop.style.height=
+      12+Math.random()*20+"px";
+
+    layer.appendChild(drop);
+
+  }
+
+}
+
+
+/* =====================================================
+START SIMULATION
+===================================================== */
+
+function startSimulation(){
+
+  if(!hypothesisChosen){
+
+    alert(
+      "🔬 กรุณาตั้งสมมติฐานก่อนเริ่มการทดลอง"
+    );
+
+    return;
+
+  }
+
+  started=true;
+
+  $("startSimulation")
+    .classList
+    .add("active");
+
+  $("startSimulation").textContent=
+    "✓ ทดลองแล้ว — เปลี่ยนตัวแปรเพื่อทดลองซ้ำ";
+
+  $("saveExperiment")
+    .classList
+    .add("show");
+
+  analystScores.experiment+=5;
+
+  calculate();
+
+}
+
+
+/* =====================================================
+CALCULATE
+===================================================== */
+
+function calculate(){
+
+  let result=null;
+
+  if(currentLab==="flood")
+    result=flood();
+
+  if(currentLab==="coast")
+    result=coast();
+
+  if(currentLab==="landslide")
+    result=landslide();
+
+  if(currentLab==="quake")
+    result=quake();
+
+  if(currentLab==="tsunami")
+    result=tsunami();
+
+  if(result){
+
+    currentResult=result;
+
+    display(result);
+
+  }
+
+}
+
+
+/* =====================================================
+FLOOD MODEL
+===================================================== */
+
+function flood(){
+
+  const rain=+$("rain").value;
+
+  const vegetation=+$("vegetation").value;
+
+  const slope=+$("slope").value;
+
+  const drainage=+$("drainage").value;
+
+  const soil=$("soil").value;
+
+
+  const soilData={
+
+    clay:{
+      infiltration:22,
+      runoff:1.25
+    },
+
+    loam:{
+      infiltration:52,
+      runoff:1
+    },
+
+    sand:{
+      infiltration:82,
+      runoff:.68
+    }
+
+  }[soil];
+
+
+  const infiltration=clamp(
+
+    soilData.infiltration+
+    vegetation*.22+
+    drainage*.12,
+
+    0,
+    95
+
+  );
+
+
+  let runoff=
+
+    (rain/120)*
+    soilData.runoff*
+    (1-vegetation/150)*
+    (.65+slope/170)*
+    (1-drainage/220)*100;
+
+
+  runoff=clamp(
+    runoff,
+    0,
+    100
+  );
+
+
+  let level=
+
+    rain*.62+
+    runoff*.42-
+    infiltration*.32-
+    drainage*.12;
+
+
+  level=clamp(
+    level,
+    0,
+    100
+  );
+
+
+  const affected=
+
+    clamp(
+      Math.pow(level/100,.78)*100,
+      0,
+      100
+    );
+
+
+  const risk=Math.round(
+
+    clamp(
+      level*.58+
+      runoff*.27+
+      affected*.15,
+      0,
+      100
+    )
+
+  );
+
+
+  return{
+
+    risk,
+
+    level,
+
+    values:[
+      percent(level),
+      percent(runoff),
+      percent(affected),
+      percent(infiltration)
+    ],
+
+    labels:[
+      "ระดับน้ำ",
+      "น้ำไหลบ่า",
+      "พื้นที่กระทบ",
+      "การซึม"
+    ],
+
+    situation:
+
+      level<20
+      ?
+      "ฝนตกแต่พื้นที่ยังสามารถรับและระบายน้ำได้"
+      :
+      level<45
+      ?
+      "น้ำเริ่มสะสมในพื้นที่ลุ่มต่ำ"
+      :
+      level<70
+      ?
+      "น้ำเริ่มไหลเข้าสู่ถนนและพื้นที่เกษตร"
+      :
+      "น้ำท่วมขยายเข้าสู่พื้นที่ชุมชนและบ้านเรือน",
+
+    impact:
+
+      level<25
+      ?
+      "ผลกระทบยังต่ำ"
+      :
+      level<55
+      ?
+      "พื้นที่ลุ่มต่ำและพื้นที่เกษตรเริ่มได้รับผลกระทบ"
+      :
+      level<75
+      ?
+      "ถนนและพื้นที่ชุมชนเริ่มมีน้ำท่วม"
+      :
+      "บ้านเรือนและพื้นที่ชุมชนมีความเสี่ยงสูง",
+
+    observation:
+
+      "ฝน "+rain+
+      " มม. → น้ำไหลบ่า "+
+      Math.round(runoff)+
+      "% → ระดับน้ำ "+
+      Math.round(level)+"%",
+
+    variable:
+
+      "ฝน "+rain+
+      " มม. • ดิน "+soil+
+      " • พืช "+vegetation+
+      "% • ลาดชัน "+
+      slope+
+      "% • ระบาย "+
+      drainage+
+      "%",
+
+    mainVariable:
+      "ปริมาณน้ำฝน",
+
+    mainValue:
+      rain,
+
+    mainUnit:
+      "มม.",
+
+    outcome:
+      level
+
+  };
+
+}
+
+
+/* =====================================================
+COAST MODEL
+===================================================== */
+
+function coast(){
+
+  const wave=+$("wave").value;
+
+  const wind=+$("wind").value;
+
+  const plants=+$("plants").value;
+
+  const barrier=+$("barrier").value;
+
+  const slope=+$("coastSlope").value;
+
+
+  const energy=
+    wave*.7+
+    wind*.3;
+
+
+  const protection=
+    plants*.45+
+    barrier*.55;
+
+
+  const erosion=clamp(
+
+    energy*
+    (1-protection/170)*
+    (.78+slope/430),
+
+    0,
+    100
+
+  );
+
+
+  const affected=
+    clamp(
+      erosion*1.05,
+      0,
+      100
+    );
+
+
+  const risk=Math.round(
+
+    clamp(
+      erosion*.8+
+      affected*.2,
+      0,
+      100
+    )
+
+  );
+
+
+  return{
+
+    risk,
+
+    level:erosion,
+
+    values:[
+      percent(erosion),
+      percent(energy),
+      percent(affected),
+      percent(protection)
+    ],
+
+    labels:[
+      "การกัดเซาะ",
+      "พลังงานคลื่น",
+      "พื้นที่กระทบ",
+      "การป้องกัน"
+    ],
+
+    situation:
+
+      erosion<25
+      ?
+      "ชายฝั่งยังค่อนข้างเสถียร"
+      :
+      erosion<55
+      ?
+      "ตะกอนเริ่มถูกพัดออกจากชายฝั่ง"
+      :
+      erosion<75
+      ?
+      "ชายหาดถอยและหน้าผาถูกกัดเซาะชัดเจน"
+      :
+      "ชายฝั่งถูกกัดเซาะอย่างรุนแรง",
+
+    impact:
+
+      affected<30
+      ?
+      "ผลกระทบยังต่ำ"
+      :
+      affected<60
+      ?
+      "ชายหาดและพืชชายฝั่งได้รับผลกระทบ"
+      :
+      "สิ่งปลูกสร้างใกล้ชายฝั่งมีความเสี่ยงสูง",
+
+    observation:
+
+      "พลังงานคลื่น "+
+      Math.round(energy)+
+      "% → การกัดเซาะ "+
+      Math.round(erosion)+
+      "% → การป้องกัน "+
+      Math.round(protection)+"%",
+
+    variable:
+
+      "คลื่น "+wave+
+      "% • ลม "+wind+
+      "% • พืช "+plants+
+      "% • แนวป้องกัน "+
+      barrier+
+      "% • ลาดชัน "+
+      slope+"%",
+
+    mainVariable:
+      "ความแรงคลื่น",
+
+    mainValue:
+      wave,
+
+    mainUnit:
+      "%",
+
+    outcome:
+      erosion
+
+  };
+
+}
+
+
+/* =====================================================
+LANDSLIDE MODEL
+===================================================== */
+
+function landslide(){
+
+  const rain=+$("slideRain").value;
+
+  const slope=+$("slideSlope").value;
+
+  const plants=+$("plantsSlide").value;
+
+  const saturation=+$("saturation").value;
+
+  const soil=$("slideSoil").value;
+
+
+  const soilData={
+
+    clay:{
+      water:1.2,
+      strength:35
+    },
+
+    loam:{
+      water:1,
+      strength:58
+    },
+
+    sand:{
+      water:.82,
+      strength:48
+    }
+
+  }[soil];
+
+
+  const water=clamp(
+
+    saturation+
+    rain*.48*
+    soilData.water,
+
+    0,
+    100
+
+  );
+
+
+  let risk=
+
+    slope*.62+
+    water*.42+
+    (100-soilData.strength)*.55-
+    plants*.38;
+
+
+  risk=clamp(
+    risk,
+    0,
+    100
+  );
+
+
+  const stability=
+    100-risk;
+
+
+  return{
+
+    risk:Math.round(risk),
+
+    level:risk,
+
+    values:[
+      percent(risk),
+      percent(water),
+      percent(risk),
+      percent(stability)
+    ],
+
+    labels:[
+      "ความเสี่ยง",
+      "ความอิ่มน้ำ",
+      "พื้นที่เสี่ยง",
+      "เสถียรภาพ"
+    ],
+
+    situation:
+
+      risk<25
+      ?
+      "ลาดเขายังมีเสถียรภาพ"
+      :
+      risk<50
+      ?
+      "ดินเริ่มอิ่มน้ำและลาดเขาเริ่มมีความเสี่ยง"
+      :
+      risk<75
+      ?
+      "ลาดเขาเริ่มไม่เสถียรและเกิดสัญญาณเตือน"
+      :
+      "มวลดินมีความเสี่ยงสูงต่อการเคลื่อนตัว",
+
+    impact:
+
+      risk<30
+      ?
+      "ยังไม่พบพื้นที่เสี่ยงชัดเจน"
+      :
+      risk<60
+      ?
+      "พื้นที่ลาดเขาบางส่วนเริ่มเสี่ยง"
+      :
+      "พื้นที่ลาดเขาและพื้นที่เชิงเขามีความเสี่ยงสูง",
+
+    observation:
+
+      "ฝน "+rain+
+      " มม. → น้ำในดิน "+
+      Math.round(water)+
+      "% → เสถียรภาพ "+
+      Math.round(stability)+"%",
+
+    variable:
+
+      "ฝน "+rain+
+      " มม. • ลาดชัน "+
+      slope+
+      "% • ดิน "+soil+
+      " • พืช "+plants+
+      "% • อิ่มน้ำ "+
+      saturation+"%",
+
+    mainVariable:
+      "ปริมาณน้ำฝน",
+
+    mainValue:
+      rain,
+
+    mainUnit:
+      "มม.",
+
+    outcome:
+      risk
+
+  };
+
+}
+
+
+/* =====================================================
+EARTHQUAKE MODEL
+===================================================== */
+
+function quake(){
+
+  const magnitude=
+    +$("magnitude").value;
+
+  const distance=
+    +$("distance").value;
+
+  const building=
+    +$("building").value;
+
+  const duration=
+    +$("duration").value;
+
+  const soil=
+    $("quakeSoil").value;
+
+
+  const factor={
+
+    soft:1.35,
+
+    firm:1,
+
+    rock:.78
+
+  }[soil];
+
+
+  let shaking=
+
+    ((magnitude-3)/6*80)+
+    (100-distance)*.28;
+
+
+  shaking=clamp(
+    shaking*factor,
+    0,
+    100
+  );
+
+
+  let damage=
+
+    shaking*
+    (1-building/160)*
+    (.65+duration/180);
+
+
+  damage=clamp(
+    damage,
+    0,
+    100
+  );
+
+
+  const risk=Math.round(
+
+    clamp(
+      damage*.82+
+      shaking*.18,
+      0,
+      100
+    )
+
+  );
+
+
+  return{
+
+    risk,
+
+    level:damage,
+
+    values:[
+      percent(shaking),
+      percent(shaking),
+      percent(damage),
+      percent(building)
+    ],
+
+    labels:[
+      "แรงสั่น",
+      "ความรุนแรง",
+      "ความเสียหาย",
+      "ความแข็งแรง"
+    ],
+
+    situation:
+
+      damage<20
+      ?
+      "อาคารได้รับแรงสั่นในระดับต่ำ"
+      :
+      damage<50
+      ?
+      "อาคารเริ่มสั่นอย่างเห็นได้ชัด"
+      :
+      damage<75
+      ?
+      "อาคารสั่นรุนแรงและเริ่มเกิดความเสียหาย"
+      :
+      "เกิดแรงสั่นรุนแรงและความเสียหายสูง",
+
+    impact:
+
+      damage<25
+      ?
+      "ผลกระทบต่อสิ่งปลูกสร้างต่ำ"
+      :
+      damage<60
+      ?
+      "อาคารบางส่วนเริ่มได้รับความเสียหาย"
+      :
+      "อาคารและโครงสร้างพื้นฐานมีความเสี่ยงสูง",
+
+    observation:
+
+      "ขนาด "+magnitude+
+      " • ระยะ "+distance+
+      " กม. • แรงสั่น "+
+      Math.round(shaking)+
+      "% • ความเสียหาย "+
+      Math.round(damage)+"%",
+
+    variable:
+
+      "ขนาด "+magnitude+
+      " • ระยะ "+distance+
+      " กม. • ดิน "+soil+
+      " • อาคาร "+building+
+      "% • เวลา "+duration+
+      " วินาที",
+
+    mainVariable:
+      "ขนาดแผ่นดินไหว",
+
+    mainValue:
+      magnitude,
+
+    mainUnit:
+      "",
+
+    outcome:
+      damage
+
+  };
+
+}
+
+
+/* =====================================================
+TSUNAMI MODEL
+===================================================== */
+
+function tsunami(){
+
+  const magnitude=
+    +$("tsuMagnitude").value;
+
+  const depth=
+    +$("depth").value;
+
+  const distance=
+    +$("distanceTsu").value;
+
+  const plants=
+    +$("tsuPlants").value;
+
+  const barrier=
+    +$("tsuBarrier").value;
+
+
+  const source=
+    ((magnitude-5)/4)*100;
+
+
+  const distanceFactor=
+    Math.max(
+      .2,
+      1-distance/145
+    );
+
+
+  let wave=
+
+    source*
+    (.62+depth/250)*
+    distanceFactor;
+
+
+  wave=clamp(
+    wave,
+    0,
+    100
+  );
+
+
+  const protection=
+    plants*.45+
+    barrier*.55;
+
+
+  const runup=clamp(
+
+    wave*
+    (1-protection/180),
+
+    0,
+    100
+
+  );
+
+
+  const affected=
+    clamp(
+      runup*1.06,
+      0,
+      100
+    );
+
+
+  const risk=Math.round(
+
+    clamp(
+      runup*.82+
+      wave*.18,
+      0,
+      100
+    )
+
+  );
+
+
+  return{
+
+    risk,
+
+    level:runup,
+
+    values:[
+      percent(runup),
+      percent(wave),
+      percent(affected),
+      percent(protection)
+    ],
+
+    labels:[
+      "การรุกล้ำ",
+      "พลังงานคลื่น",
+      "พื้นที่กระทบ",
+      "การป้องกัน"
+    ],
+
+    situation:
+
+      runup<20
+      ?
+      "คลื่นมีขนาดเล็กและยังไม่รุกล้ำชายฝั่งมาก"
+      :
+      runup<50
+      ?
+      "คลื่นเริ่มเคลื่อนเข้าสู่พื้นที่ชายฝั่ง"
+      :
+      runup<75
+      ?
+      "คลื่นรุกล้ำชายฝั่งและพื้นที่ต่ำอย่างชัดเจน"
+      :
+      "คลื่นขนาดใหญ่รุกล้ำพื้นที่ชายฝั่งอย่างรุนแรง",
+
+    impact:
+
+      affected<30
+      ?
+      "ชายฝั่งได้รับผลกระทบเล็กน้อย"
+      :
+      affected<60
+      ?
+      "พื้นที่ชายฝั่งและพื้นที่ต่ำได้รับผลกระทบ"
+      :
+      "ชุมชนชายฝั่งและสิ่งปลูกสร้างมีความเสี่ยงสูง",
+
+    observation:
+
+      "พลังงานคลื่น "+
+      Math.round(wave)+
+      "% → การรุกล้ำ "+
+      Math.round(runup)+
+      "% → การป้องกัน "+
+      Math.round(protection)+"%",
+
+    variable:
+
+      "ขนาด "+magnitude+
+      " • ความลึก "+depth+
+      "% • ระยะ "+distance+
+      " กม. • พืช "+plants+
+      "% • แนวป้องกัน "+
+      barrier+"%",
+
+    mainVariable:
+      "ขนาดการรบกวน",
+
+    mainValue:
+      magnitude,
+
+    mainUnit:
+      "",
+
+    outcome:
+      runup
+
+  };
+
+}
+
+
+/* =====================================================
+DISPLAY
+===================================================== */
+
+function display(result){
+
+  for(let i=0;i<4;i++){
+
+    $("mLabel"+(i+1))
+      .textContent=
+      result.labels[i];
+
+    $("m"+(i+1))
+      .textContent=
+      result.values[i];
+
+  }
+
+
+  $("riskNumber").textContent=
+    result.risk+
+    " / 100";
+
+  $("riskPercent").textContent=
+    result.risk+
+    "%";
+
+  $("riskBar").style.width=
+    result.risk+
+    "%";
+
+
+  const card=$("riskCard");
+
+  card.className="risk";
+
+
+  if(result.risk<25){
+
+    card.classList.add("low");
+
+    $("riskName").textContent=
+      "ต่ำ";
+
+  }
+
+  else if(result.risk<50){
+
+    card.classList.add("medium");
+
+    $("riskName").textContent=
+      "ปานกลาง";
+
+  }
+
+  else if(result.risk<75){
+
+    card.classList.add("high");
+
+    $("riskName").textContent=
+      "สูง";
+
+  }
+
+  else{
+
+    card.classList.add("critical");
+
+    $("riskName").textContent=
+      "วิกฤต";
+
+  }
+
+
+  $("situation").textContent=
+    result.situation;
+
+  $("impact").textContent=
+    result.impact;
+
+  $("observation").textContent=
+    result.observation;
+
+
+  updateAreas(result.level);
+
+  updateScene(result);
+
+  updateEvidence();
+
+  drawGraph();
+
+}
+
+
+/* =====================================================
+AREAS
+===================================================== */
+
+function updateAreas(level){
+
+  let names;
+
+
+  if(currentLab==="flood")
+
+    names=[
+      "พื้นที่ลุ่มต่ำ",
+      "พื้นที่เกษตร",
+      "ถนน",
+      "ชุมชน",
+      "บ้านเรือน"
+    ];
+
+
+  else if(currentLab==="coast")
+
+    names=[
+      "ชายหาด",
+      "พืชชายฝั่ง",
+      "หน้าผา",
+      "ชุมชน",
+      "สิ่งปลูกสร้าง"
+    ];
+
+
+  else if(currentLab==="landslide")
+
+    names=[
+      "ยอดลาดเขา",
+      "แนวลาดเขา",
+      "พื้นที่เชิงเขา",
+      "ถนน",
+      "บ้านเรือน"
+    ];
+
+
+  else if(currentLab==="quake")
+
+    names=[
+      "พื้นที่ใกล้แหล่งกำเนิด",
+      "อาคาร",
+      "โครงสร้างพื้นฐาน",
+      "ชุมชน",
+      "อาคารเปราะบาง"
+    ];
+
+
+  else
+
+    names=[
+      "ทะเล",
+      "ชายฝั่ง",
+      "พื้นที่ลุ่มต่ำ",
+      "ชุมชน",
+      "สิ่งปลูกสร้าง"
+    ];
+
+
+  $("areas").innerHTML="";
+
+
+  names.forEach((name,index)=>{
+
+    const item=
+      document.createElement("div");
+
+    item.className="area";
+
+
+    const threshold=
+      10+index*16;
+
+
+    if(level>=threshold)
+
+      item.classList.add("watch");
+
+
+    if(level>=threshold+20){
+
+      item.classList.remove("watch");
+
+      item.classList.add("affected");
+
+    }
+
+
+    if(level>=85 && index>=3){
+
+      item.classList.remove("affected");
+
+      item.classList.add("danger");
+
+    }
+
+
+    item.innerHTML=
+      `<span class="dot"></span>${name}`;
+
+
+    $("areas").appendChild(item);
+
+  });
+
+}
+
+
+/* =====================================================
+SCENE UPDATE
+===================================================== */
+
+function updateScene(result){
+
+  const level=result.level;
+
+
+  /* FLOOD */
+
+  if(currentLab==="flood"){
+
+    const rain=
+      +$("rain").value;
+
+
+    $("water").style.height=
+      Math.min(
+        88,
+        level*.95
+      )+"%";
+
+
+    $("rainLayer").style.opacity=
+      rain<3
+      ?
+      0
+      :
+      Math.min(
+        1,
+        rain/90
+      );
+
+
+    $("rainDarken").style.opacity=
+      Math.min(
+        .8,
+        rain/100
+      );
+
+
+    const house=
+      $("floodHouse");
+
+
+    if(level>70){
+
+      house.style.transform=
+        "translateY(-28px) scale(.98)";
+
+      house.style.filter=
+        "brightness(.75)";
+
+    }
+
+    else if(level>45){
+
+      house.style.transform=
+        "translateY(-12px)";
+
+      house.style.filter=
+        "brightness(.9)";
+
+    }
+
+    else{
+
+      house.style.transform=
+        "translateY(0)";
+
+      house.style.filter=
+        "none";
+
+    }
+
+  }
+
+
+  /* COAST */
+
+  if(currentLab==="coast"){
+
+    const wave=
+      +$("wave").value;
+
+    const erosion=
+      result.level;
+
+
+    $("coastWave").style.opacity=
+      Math.max(
+        .2,
+        wave/100
+      );
+
+
+    $("coastWave").style.transform=
+      `translateX(${-erosion*.55}px)
+       scale(${.65+wave/180})`;
+
+
+    $("coastSand").style.width=
+      Math.max(
+        25,
+        57-erosion*.32
+      )+"%";
+
+
+    $("coastCliff").style.width=
+      Math.max(
+        25,
+        42-erosion*.17
+      )+"%";
+
+
+    $("coastCliff").style.transform=
+      `translateX(${-erosion*.12}px)`;
+
+
+    $("waveLines").style.opacity=
+      .3+wave/100;
+
+  }
+
+
+  /* LANDSLIDE */
+
+  if(currentLab==="landslide"){
+
+    const rain=
+      +$("slideRain").value;
+
+
+    $("landSky").style.filter=
+      `brightness(
+        ${1-Math.min(.45,rain/270)}
+      )`;
+
+
+    $("crack1").style.opacity=
+      Math.min(
+        1,
+        level/45
+      );
+
+
+    $("crack2").style.opacity=
+      Math.min(
+        1,
+        Math.max(
+          0,
+          (level-20)/55
+        )
+      );
+
+
+    const mass=
+      $("slideMass");
+
+
+    if(level<35){
+
+      mass.style.opacity=.15;
+
+      mass.style.transform=
+        "translate(0,0) rotate(0deg)";
+
+    }
+
+    else if(level<60){
+
+      mass.style.opacity=.55;
+
+      mass.style.transform=
+        "translate(25px,45px) rotate(8deg)";
+
+    }
+
+    else if(level<80){
+
+      mass.style.opacity=.85;
+
+      mass.style.transform=
+        "translate(75px,125px) rotate(13deg)";
+
+    }
+
+    else{
+
+      mass.style.opacity=1;
+
+      mass.style.transform=
+        "translate(135px,190px) rotate(20deg)";
+
+    }
+
+  }
+
+
+  /* EARTHQUAKE */
+
+  if(currentLab==="quake"){
+
+    const shaking=
+      result.level;
+
+    const amount=
+      Math.min(
+        18,
+        3+shaking*.16
+      );
+
+
+    [
+      $("city1"),
+      $("city2"),
+      $("city3")
+    ].forEach(city=>{
+
+      if(!city)return;
+
+
+      if(shaking>10){
+
+        const x=
+          (Math.random()-.5)*amount;
+
+        const y=
+          (Math.random()-.5)*amount;
+
+
+        city.style.transform=
+          `translate(${x}px,${y}px)
+           rotate(${x*.35}deg)`;
+
+
+        setTimeout(()=>{
+
+          city.style.transform=
+            "translate(0,0)";
+
+        },140);
+
+      }
+
+
+      if(shaking>45)
+
+        city.classList.add("damage");
+
+      else
+
+        city.classList.remove("damage");
+
+    });
+
+
+    $("quakeCrack").style.opacity=
+      Math.min(
+        1,
+        shaking/50
+      );
+
+
+    $("quakeCrack").style.transform=
+      `rotate(-2deg)
+       scaleX(
+         ${Math.min(1,shaking/55)}
+       )`;
+
+  }
+
+
+  /* TSUNAMI */
+
+  if(currentLab==="tsunami"){
+
+    const wave=
+      $("tsunamiWave");
+
+    const foam=
+      $("tsunamiFoam");
+
+    const house=
+      $("tsunamiHouse");
+
+
+    wave.style.height=
+      (52+level*.35)+"%";
+
+
+    wave.style.width=
+      (55+level*.28)+"%";
+
+
+    wave.style.transform=
+      `translateX(
+        ${72-level*.92}%
+      )`;
+
+
+    foam.style.transform=
+      `translateX(
+        ${-level*.55}px
+      )
+      scale(
+        ${1+level/120}
+      )`;
+
+
+    house.style.transform=
+      `translateX(
+        ${Math.min(55,level*.42)}px
+      )`;
+
+  }
+
+}
+
+
+/* =====================================================
+SAVE EXPERIMENT
+===================================================== */
+
+function saveExperiment(){
+
+  if(!started || !currentResult){
+
+    alert(
+      "🔬 กรุณาทดลองก่อนบันทึกผล"
+    );
+
+    return;
+
+  }
+
+
+  const controls={};
+
+
+  LABS[currentLab].controls.forEach(c=>{
+
+    controls[c.id]=
+      $(c.id).value;
+
+  });
+
+
+  const snapshot={
+
+    number:
+      experiments.length+1,
+
+    risk:
+      currentResult.risk,
+
+    level:
+      currentResult.level,
+
+    observation:
+      currentResult.observation,
+
+    variable:
+      currentResult.variable,
+
+    controls,
+
+    mainVariable:
+      currentResult.mainVariable,
+
+    mainValue:
+      currentResult.mainValue,
+
+    mainUnit:
+      currentResult.mainUnit,
+
+    outcome:
+      currentResult.outcome
+
+  };
+
+
+  experiments.push(snapshot);
+
+  analystScores.analysis+=5;
+
+  renderHistory();
+
+  drawGraph();
+
+  updateEvidence();
+
+
+  if(experiments.length>=2){
+
+    showComparison();
+
+  }
+
+
+  $("saveExperiment").textContent=
+    "✓ บันทึกครั้งที่ "+
+    experiments.length+
+    " แล้ว";
+
+
+  setTimeout(()=>{
+
+    $("saveExperiment").textContent=
+      "📌 บันทึกผลครั้งที่ "+
+      (experiments.length+1);
+
+  },1000);
+
+}
+
+
+/* =====================================================
+HISTORY
+===================================================== */
+
+function renderHistory(){
+
+  const box=$("history");
+
+  box.innerHTML="";
+
+
+  if(experiments.length===0){
+
+    box.innerHTML=
+
+      `<div
+        style="
+          color:#648995;
+          font-size:10px;
+          padding:8px 0
+        ">
+
+        ยังไม่มีผลการทดลอง
+
+      </div>`;
+
+    return;
+
+  }
+
+
+  experiments.forEach(exp=>{
+
+    const row=
+      document.createElement("div");
+
+    row.className=
+      "history-row";
+
+
+    row.innerHTML=`
+
+      <div class="history-badge">
+        ${exp.number}
+      </div>
+
+      <div>
+
+        <strong
+          style="color:#63e7ff">
+
+          การทดลองครั้งที่
+          ${exp.number}
+
+        </strong>
+
+        <br>
+
+        ความเสี่ยง:
+        <strong>
+          ${exp.risk}/100
+        </strong>
+
+        <br>
+
+        ${exp.variable}
+
+        <br>
+
+        <span
+          style="color:#7faeb9">
+
+          ${exp.observation}
+
+        </span>
+
+      </div>
+
+    `;
+
+
+    box.appendChild(row);
+
+  });
+
+}
+
+
+/* =====================================================
+COMPARE
+===================================================== */
+
+function showComparison(){
+
+  $("comparePanel")
+    .classList
+    .add("show");
+
+
+  const a=
+    experiments[0];
+
+  const b=
+    experiments[1];
+
+
+  $("compareOne").innerHTML=`
+
+    <strong>
+      ความเสี่ยง:
+    </strong>
+
+    ${a.risk}/100
+
+    <br>
+
+    ${a.variable}
+
+    <br>
+
+    ${a.observation}
+
+  `;
+
+
+  $("compareTwo").innerHTML=`
+
+    <strong>
+      ความเสี่ยง:
+    </strong>
+
+    ${b.risk}/100
+
+    <br>
+
+    ${b.variable}
+
+    <br>
+
+    ${b.observation}
+
+  `;
+
+
+  const difference=
+    Math.abs(
+      b.risk-a.risk
+    );
+
+
+  let text="";
+
+
+  if(b.risk>a.risk){
+
+    text=
+      "📈 การทดลองครั้งที่ 2 "+
+      "มีความเสี่ยงเพิ่มขึ้น "+
+      difference+
+      " คะแนน เมื่อเทียบกับครั้งที่ 1";
+
+  }
+
+  else if(b.risk<a.risk){
+
+    text=
+      "📉 การทดลองครั้งที่ 2 "+
+      "มีความเสี่ยงลดลง "+
+      difference+
+      " คะแนน เมื่อเทียบกับครั้งที่ 1";
+
+  }
+
+  else{
+
+    text=
+      "➡️ ทั้งสองการทดลองมีความเสี่ยงเท่ากัน";
+
+  }
+
+
+  $("compareResult").textContent=
+    text;
+
+
+  updateEvidence();
+
+}
+
+
+/* =====================================================
+EVIDENCE
+===================================================== */
+
+function updateEvidence(){
+
+  if(experiments.length<2){
+
+    $("evidenceText").textContent=
+      "ต้องมีผลการทดลองอย่างน้อย 2 ครั้ง";
+
+    $("analysisText").textContent=
+      "เปลี่ยนตัวแปรหนึ่งตัวแล้วทดลองซ้ำ";
+
+    $("conclusionText").textContent=
+      "ยังไม่มีหลักฐานเพียงพอสำหรับสรุป";
+
+    return;
+
+  }
+
+
+  const a=
+    experiments[0];
+
+  const b=
+    experiments[1];
+
+
+  const riskDiff=
+    b.risk-a.risk;
+
+  const outcomeDiff=
+    b.outcome-a.outcome;
+
+
+  $("evidenceText").textContent=
+
+    `ครั้งที่ 1: ${a.mainVariable} =
+    ${a.mainValue}${a.mainUnit}
+    → ผล ${Math.round(a.outcome)}%
+    | ครั้งที่ 2:
+    ${b.mainVariable} =
+    ${b.mainValue}${b.mainUnit}
+    → ผล ${Math.round(b.outcome)}%`;
+
+
+  if(riskDiff>0){
+
+    $("analysisText").textContent=
+
+      `เมื่อผลลัพธ์ของการทดลองเพิ่มขึ้น
+      ${Math.abs(Math.round(outcomeDiff))}
+      หน่วย ดัชนีความเสี่ยงเพิ่มขึ้น
+      ${riskDiff} คะแนน`;
+
+
+    $("conclusionText").textContent=
+
+      `จากการทดลองพบว่า เมื่อ
+      ${a.mainVariable} เพิ่มขึ้น
+      หรือปัจจัยที่เปลี่ยนแปลงทำให้
+      ผลกระทบรุนแรงขึ้น
+      ความเสี่ยงมีแนวโน้มเพิ่มขึ้น`;
+
+  }
+
+  else if(riskDiff<0){
+
+    $("analysisText").textContent=
+
+      `การทดลองครั้งที่ 2
+      ทำให้ดัชนีความเสี่ยงลดลง
+      ${Math.abs(riskDiff)} คะแนน`;
+
+
+    $("conclusionText").textContent=
+
+      `ปัจจัยที่เปลี่ยนแปลงในการทดลอง
+      ครั้งที่ 2 มีแนวโน้มช่วยลดผลกระทบ
+      หรือความเสี่ยง`;
+
+  }
+
+  else{
+
+    $("analysisText").textContent=
+      "ผลการทดลองทั้งสองครั้งมีดัชนีความเสี่ยงใกล้เคียงกัน";
+
+    $("conclusionText").textContent=
+      "ควรเปลี่ยนตัวแปรให้แตกต่างมากขึ้นเพื่อค้นหาความสัมพันธ์ที่ชัดเจน";
+
+  }
+
+}
+
+
+/* =====================================================
+GRAPH
+===================================================== */
+
+function drawGraph(){
+
+  const canvas=
+    $("experimentGraph");
+
+  if(!canvas)return;
+
+
+  const ctx=
+    canvas.getContext("2d");
+
+
+  const w=
+    canvas.width;
+
+  const h=
+    canvas.height;
+
+
+  ctx.clearRect(
+    0,
+    0,
+    w,
+    h
+  );
+
+
+  ctx.fillStyle=
+    "#04151d";
+
+  ctx.fillRect(
+    0,
+    0,
+    w,
+    h
+  );
+
+
+  const left=55;
+
+  const right=20;
+
+  const top=20;
+
+  const bottom=38;
+
+
+  const graphW=
+    w-left-right;
+
+  const graphH=
+    h-top-bottom;
+
+
+  /* GRID */
+
+  ctx.strokeStyle=
+    "#163b49";
+
+  ctx.lineWidth=1;
+
+
+  for(let i=0;i<=4;i++){
+
+    const y=
+      top+
+      i*graphH/4;
+
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+      left,
+      y
+    );
+
+    ctx.lineTo(
+      w-right,
+      y
+    );
+
+    ctx.stroke();
+
+  }
+
+
+  for(let i=0;i<=4;i++){
+
+    const x=
+      left+
+      i*graphW/4;
+
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+      x,
+      top
+    );
+
+    ctx.lineTo(
+      x,
+      h-bottom
+    );
+
+    ctx.stroke();
+
+  }
+
+
+  /* LABELS */
+
+  ctx.fillStyle=
+    "#80aab6";
+
+  ctx.font=
+    "11px Tahoma";
+
+
+  ctx.fillText(
+    "100",
+    15,
+    top+4
+  );
+
+  ctx.fillText(
+    "75",
+    20,
+    top+graphH*.25+4
+  );
+
+  ctx.fillText(
+    "50",
+    20,
+    top+graphH*.5+4
+  );
+
+  ctx.fillText(
+    "25",
+    20,
+    top+graphH*.75+4
+  );
+
+  ctx.fillText(
+    "0",
+    25,
+    h-bottom+4
+  );
+
+
+  ctx.fillText(
+    "ผลลัพธ์ / ความเสี่ยง",
+    left,
+    12
+  );
+
+
+  /* NO DATA */
+
+  if(experiments.length===0){
+
+    ctx.fillStyle=
+      "#648995";
+
+    ctx.font=
+      "13px Tahoma";
+
+    ctx.textAlign=
+      "center";
+
+
+    ctx.fillText(
+      "ทดลองและกด “บันทึกผลการทดลอง” เพื่อสร้างกราฟ",
+      w/2,
+      h/2
+    );
+
+
+    ctx.textAlign=
+      "left";
+
+    return;
+
+  }
+
+
+  /* POINTS */
+
+  const points=
+    experiments.map((e,i)=>{
+
+      let x;
+
+
+      if(experiments.length===1)
+
+        x=
+          left+
+          graphW/2;
+
+      else
+
+        x=
+          left+
+          (i/(experiments.length-1))*
+          graphW;
+
+
+      const value=
+        clamp(
+          e.risk,
+          0,
+          100
+        );
+
+
+      const y=
+        top+
+        graphH-
+        (value/100)*graphH;
+
+
+      return{
+        x,
+        y,
+        value:e.risk
+      };
+
+    });
+
+
+  /* LINE */
+
+  ctx.strokeStyle=
+    "#63e7ff";
+
+  ctx.lineWidth=3;
+
+  ctx.beginPath();
+
+
+  points.forEach((p,i)=>{
+
+    if(i===0)
+
+      ctx.moveTo(
+        p.x,
+        p.y
+      );
+
+    else
+
+      ctx.lineTo(
+        p.x,
+        p.y
+      );
+
+  });
+
+
+  ctx.stroke();
+
+
+  /* POINTS */
+
+  points.forEach((p,i)=>{
+
+    ctx.beginPath();
+
+    ctx.arc(
+      p.x,
+      p.y,
+      6,
+      0,
+      Math.PI*2
+    );
+
+    ctx.fillStyle=
+      "#ffd85a";
+
+    ctx.fill();
+
+
+    ctx.fillStyle=
+      "#dffaff";
+
+    ctx.font=
+      "11px Tahoma";
+
+    ctx.textAlign=
+      "center";
+
+
+    ctx.fillText(
+      p.value,
+      p.x,
+      p.y-12
+    );
+
+
+    ctx.fillStyle=
+      "#80aab6";
+
+
+    ctx.fillText(
+      "ครั้งที่ "+(i+1),
+      p.x,
+      h-15
+    );
+
+  });
+
+
+  ctx.textAlign=
+    "left";
+
+
+  /* DIFFERENCE */
+
+  if(experiments.length>=2){
+
+    const a=
+      experiments[0];
+
+    const b=
+      experiments[
+        experiments.length-1
+      ];
+
+
+    const diff=
+      b.risk-a.risk;
+
+
+    ctx.fillStyle=
+      diff>0
+      ?
+      "#ffad4c"
+      :
+      diff<0
+      ?
+      "#50e0a0"
+      :
+      "#91b4bf";
+
+
+    ctx.font=
+      "12px Tahoma";
+
+
+    ctx.fillText(
+      "ผลต่าง: "+
+      (diff>0?"+":"")+
+      diff+
+      " คะแนน",
+      w-150,
+      18
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+RESET RESULTS
+===================================================== */
+
+function resetResults(){
+
+  started=false;
+
+  experiments=[];
+
+  currentResult=null;
+
+
+  $("startSimulation")
+    .classList
+    .remove("active");
+
+
+  $("startSimulation").textContent=
+    "🔬 ทดลองและดูผล";
+
+
+  $("saveExperiment")
+    .classList
+    .remove("show");
+
+
+  $("saveExperiment").textContent=
+    "📌 บันทึกผลการทดลอง";
+
+
+  $("comparePanel")
+    .classList
+    .remove("show");
+
+
+  for(let i=1;i<=4;i++){
+
+    $("m"+i).textContent=
+      "0%";
+
+  }
+
+
+  $("riskNumber").textContent=
+    "0 / 100";
+
+  $("riskPercent").textContent=
+    "0%";
+
+  $("riskBar").style.width=
+    "0%";
+
+
+  $("riskCard").className=
+    "risk low";
+
+  $("riskName").textContent=
+    "ต่ำ";
+
+
+  $("situation").textContent=
+    "รอการทดลอง...";
+
+  $("impact").textContent=
+    "ยังไม่มีผลกระทบ";
+
+  $("observation").textContent=
+    "เปลี่ยนตัวแปรแล้วทดลองเพื่อค้นหาความสัมพันธ์";
+
+
+  $("areas").innerHTML="";
+
+
+  renderHistory();
+
+
+  $("compareOne").textContent=
+    "ยังไม่มีข้อมูล";
+
+  $("compareTwo").textContent=
+    "ยังไม่มีข้อมูล";
+
+  $("compareResult").textContent=
+    "รอการทดลอง 2 ครั้งเพื่อวิเคราะห์ความแตกต่าง";
+
+
+  $("evidenceText").textContent=
+    "ทดลองอย่างน้อย 2 ครั้งเพื่อสร้างหลักฐาน";
+
+  $("analysisText").textContent=
+    "ยังไม่มีข้อมูลเพียงพอ";
+
+  $("conclusionText").textContent=
+    "เปลี่ยนตัวแปรหนึ่งตัวแล้วทดลองซ้ำ";
+
+
+  $("hypothesisResult").className=
+    "hypothesis-result";
+
+  $("hypothesisResult").innerHTML="";
+
+
+  drawGraph();
+
+}
+
+
+/* =====================================================
+RESET SIMULATION
+===================================================== */
+
+function resetSimulation(){
+
+  LABS[currentLab].controls.forEach(control=>{
+
+    $(control.id).value=
+      control.value;
+
+  });
+
+
+  hypothesisChosen=false;
+
+  renderControls();
+
+  renderHypothesis();
+
+  createScene();
+
+  resetResults();
+
+}
+
+
+/* =====================================================
+REPORT
+===================================================== */
+
+function completeLab(){
+
+  if(!currentResult){
+
+    alert(
+      "🔬 กรุณาทดลองอย่างน้อย 1 ครั้งก่อนจบ LAB"
+    );
+
+    return;
+
+  }
+
+
+  completedLabs[currentLab]=true;
+
+  updateMapProgress();
+
+  analystScores.analysis+=10;
+
+  buildReport();
+
+  showScreen("reportScreen");
+
+}
+
+
+function buildReport(){
+
+  const lab=
+    LABS[currentLab];
+
+
+  $("reportIcon").textContent=
+    lab.icon;
+
+  $("reportSubtitle").textContent=
+    lab.title;
+
+
+  $("reportRisk").textContent=
+    currentResult.risk;
+
+  $("reportExperiments").textContent=
+    experiments.length;
+
+
+  $("scoreHypothesis").textContent=
+    analystScores.hypothesis;
+
+  $("scoreExperiment").textContent=
+    analystScores.experiment;
+
+  $("scoreAnalysis").textContent=
+    analystScores.analysis;
+
+  $("scoreDecision").textContent=
+    analystScores.decision;
+
+
+  $("reportHypothesis").textContent=
+    lab.hypothesis.question;
+
+  $("reportVariables").textContent=
+    currentResult.variable;
+
+  $("reportResult").textContent=
+    currentResult.observation;
+
+  $("reportImpact").textContent=
+    currentResult.impact;
+
+  $("reportDiscovery").textContent=
+    getDiscovery();
+
+}
+
+
+function getDiscovery(){
+
+  if(currentLab==="flood")
+
+    return(
+      "เมื่อปริมาณน้ำฝนเพิ่มขึ้น "+
+      "น้ำไหลบ่าและระดับน้ำมีแนวโน้มเพิ่มขึ้น "+
+      "ขณะที่พืช การซึมน้ำ และการระบายน้ำ "+
+      "ช่วยลดการสะสมของน้ำ"
+    );
+
+
+  if(currentLab==="coast")
+
+    return(
+      "พลังงานจากคลื่นและลมเพิ่มการกัดเซาะ "+
+      "ขณะที่พืชชายฝั่งและแนวป้องกัน "+
+      "ช่วยลดผลกระทบได้บางส่วน"
+    );
+
+
+  if(currentLab==="landslide")
+
+    return(
+      "ฝนทำให้น้ำสะสมในดินเพิ่มขึ้น "+
+      "เมื่อเกิดร่วมกับความลาดชันสูง "+
+      "และพืชปกคลุมน้อย "+
+      "เสถียรภาพของลาดเขาจะลดลง"
+    );
+
+
+  if(currentLab==="quake")
+
+    return(
+      "ความเสียหายไม่ได้ขึ้นกับขนาดเพียงอย่างเดียว "+
+      "ระยะห่าง สภาพดิน ระยะเวลาการสั่น "+
+      "และความแข็งแรงของอาคารล้วนมีผล"
+    );
+
+
+  return(
+    "การรบกวนใต้ทะเลสามารถสร้างคลื่นสึนามิ "+
+    "และความรุนแรงที่ชายฝั่งขึ้นกับพลังงานคลื่น "+
+    "ระยะทาง และปัจจัยป้องกัน"
+  );
+
+}
+
+
+/* =====================================================
+NEXT LAB
+===================================================== */
+
+function nextLab(){
+
+  const order=[
+    "flood",
+    "coast",
+    "landslide",
+    "quake",
+    "tsunami"
+  ];
+
+
+  const index=
+    order.indexOf(currentLab);
+
+
+  if(index<order.length-1){
+
+    openLab(
+      order[index+1]
+    );
+
+  }else{
+
+    startFinalMission();
+
+  }
+
+}
+
+
+/* =====================================================
+FINAL QUESTIONS
+===================================================== */
+
+const FINAL_QUESTIONS=[
+
+  {
+
+    question:
+      "หลังฝนตกหนักต่อเนื่องและระดับน้ำในแม่น้ำเพิ่มขึ้น สิ่งใดควรทำก่อน?",
+
+    options:[
+      "รอดูน้ำเข้าบ้านก่อน",
+      "แจ้งเตือนและเตรียมอพยพไปพื้นที่ปลอดภัย",
+      "ออกไปวัดระดับน้ำด้วยตนเอง",
+      "ขับรถเข้าไปดูพื้นที่น้ำท่วม"
+    ],
+
+    answer:1,
+
+    explanation:
+      "เมื่อมีความเสี่ยงเพิ่มขึ้น การแจ้งเตือนและเตรียมอพยพช่วยป้องกันชีวิตก่อนทรัพย์สิน"
+
+  },
+
+
+  {
+
+    question:
+      "พบรอยร้าวบนลาดเขาหลังฝนตกหนัก สิ่งใดเป็นหลักฐานสำคัญว่าพื้นที่อาจไม่เสถียร?",
+
+    options:[
+      "ท้องฟ้าแจ่มใส",
+      "รอยร้าวและน้ำซึมบริเวณลาดเขา",
+      "อากาศเย็น",
+      "มีต้นไม้จำนวนมาก"
+    ],
+
+    answer:1,
+
+    explanation:
+      "รอยร้าวและน้ำซึมหลังฝนตกหนักเป็นสัญญาณเตือนความไม่เสถียรของลาดเขา"
+
+  },
+
+
+  {
+
+    question:
+      "หากต้องเลือกพื้นที่สำหรับอพยพชุมชนที่อยู่ใกล้แม่น้ำ ควรเลือกพื้นที่ใด?",
+
+    options:[
+      "พื้นที่ลุ่มต่ำ",
+      "พื้นที่ติดแม่น้ำ",
+      "พื้นที่สูงและปลอดภัย",
+      "พื้นที่ใต้สะพาน"
+    ],
+
+    answer:2,
+
+    explanation:
+      "พื้นที่สูงช่วยลดความเสี่ยงจากน้ำท่วมและควรเป็นพื้นที่ที่กำหนดตามแผนอพยพ"
+
+  },
+
+
+  {
+
+    question:
+      "ข้อใดแสดงการใช้หลักฐานทางวิทยาศาสตร์ได้ดีที่สุด?",
+
+    options:[
+      "เลือกจากความรู้สึก",
+      "เลือกเพราะคนอื่นบอก",
+      "เปรียบเทียบผลการทดลองและใช้ข้อมูลประกอบการตัดสินใจ",
+      "เลือกคำตอบที่ดูน่ากลัวที่สุด"
+    ],
+
+    answer:2,
+
+    explanation:
+      "การใช้ข้อมูลจากการทดลองและเปรียบเทียบหลักฐานเป็นหัวใจของการวิเคราะห์ทางวิทยาศาสตร์"
+
+  },
+
+
+  {
+
+    question:
+      "หากมีประกาศเตือนภัยและพบว่าสถานการณ์มีความเสี่ยงสูง สิ่งใดควรให้ความสำคัญที่สุด?",
+
+    options:[
+      "ทรัพย์สิน",
+      "รถยนต์",
+      "ความปลอดภัยของชีวิต",
+      "การถ่ายภาพเหตุการณ์"
+    ],
+
+    answer:2,
+
+    explanation:
+      "เมื่อเกิดภัยพิบัติ การปกป้องชีวิตต้องมาก่อนทรัพย์สิน"
+
+  }
+
+];
+
+
+/* =====================================================
+FINAL START
+===================================================== */
+
+function startFinalMission(){
+
+  if(
+    !completedLabs.flood ||
+    !completedLabs.coast ||
+    !completedLabs.landslide ||
+    !completedLabs.quake ||
+    !completedLabs.tsunami
+  ){
+
+    alert(
+      "🔒 FINAL MISSION ยังไม่ปลดล็อก\n\n"+
+      "ต้องผ่าน LAB 01–05 ให้ครบก่อน"
+    );
+
+    return;
+
+  }
+
+
+  finalIndex=0;
+
+  finalScore=0;
+
+  finalAnswered=false;
+
+
+  $("finalQuestionArea")
+    .style.display="block";
+
+  $("finalComplete")
+    .style.display="none";
+
+
+  showFinalQuestion();
+
+  showScreen("finalScreen");
+
+}
+
+
+/* =====================================================
+SHOW FINAL QUESTION
+===================================================== */
+
+function showFinalQuestion(){
+
+  const q=
+    FINAL_QUESTIONS[
+      finalIndex
+    ];
+
+
+  finalAnswered=false;
+
+
+  $("finalQuestion").textContent=
+
+    (finalIndex+1)+
+    ". "+
+    q.question;
+
+
+  $("finalFeedback").textContent=
+    "เลือกคำตอบโดยใช้หลักฐานทางวิทยาศาสตร์";
+
+
+  $("finalNext").style.display=
+    "none";
+
+
+  const box=
+    $("finalOptions");
+
+  box.innerHTML="";
+
+
+  q.options.forEach((option,index)=>{
+
+    const btn=
+      document.createElement("button");
+
+    btn.className=
+      "final-option";
+
+    btn.textContent=
+      String.fromCharCode(65+index)+
+      ". "+
+      option;
+
+
+    btn.onclick=()=>
+      answerFinal(
+        index,
+        btn
+      );
+
+
+    box.appendChild(btn);
+
+  });
+
+}
+
+
+/* =====================================================
+ANSWER FINAL
+===================================================== */
+
+function answerFinal(index,button){
+
+  if(finalAnswered)return;
+
+  finalAnswered=true;
+
+
+  const q=
+    FINAL_QUESTIONS[
+      finalIndex
+    ];
+
+
+  const options=
+    document.querySelectorAll(
+      ".final-option"
+    );
+
+
+  options.forEach(
+    (option,i)=>{
+
+      option.disabled=true;
+
+      if(i===q.answer)
+
+        option.classList.add(
+          "correct"
+        );
+
+    }
+  );
+
+
+  if(index===q.answer){
+
+    finalScore++;
+
+    analystScores.decision+=10;
+
+
+    $("finalFeedback").textContent=
+      "✓ ถูกต้อง! "+
+      q.explanation;
+
+  }else{
+
+    button.classList.add(
+      "wrong"
+    );
+
+
+    $("finalFeedback").textContent=
+      "✕ ยังไม่ถูกต้อง — "+
+      q.explanation;
+
+  }
+
+
+  $("finalNext").style.display=
+    "block";
+
+}
+
+
+/* =====================================================
+NEXT FINAL
+===================================================== */
+
+function nextFinal(){
+
+  finalIndex++;
+
+
+  if(
+    finalIndex>=
+    FINAL_QUESTIONS.length
+  ){
+
+    finishFinal();
+
+    return;
+
+  }
+
+
+  showFinalQuestion();
+
+}
+
+
+/* =====================================================
+FINISH FINAL
+===================================================== */
+
+function finishFinal(){
+
+  completedLabs.quiz=true;
+
+  updateMapProgress();
+
+
+  $("finalQuestionArea")
+    .style.display="none";
+
+  $("finalComplete")
+    .style.display="block";
+
+
+  $("finalMissionScore").textContent=
+    finalScore+
+    " / "+
+    FINAL_QUESTIONS.length;
+
+}
+
+
+/* =====================================================
+EVENT SYSTEM
+===================================================== */
+
+function maybeTriggerEvent(){
+
+  if(!currentResult)return;
+
+  if(Math.random()>.25)return;
+
+
+  const events={
+
+    flood:{
+
+      icon:"🚨",
+
+      title:"ฝนตกต่อเนื่อง!",
+
+      text:
+        "ระบบตรวจพบว่าฝนอาจตกต่อเนื่องอีกระยะหนึ่ง นักวิเคราะห์ต้องตัดสินใจ",
+
+      choices:[
+
+        [
+          "📢 แจ้งเตือนชุมชนและเตรียมเส้นทางอพยพ",
+          10
+        ],
+
+        [
+          "👀 รอดูสถานการณ์ก่อน",
+          2
+        ],
+
+        [
+          "🚶 ลงไปสำรวจน้ำด้วยตนเอง",
+          0
+        ]
+
+      ]
+
+    },
+
+
+    coast:{
+
+      icon:"🌊",
+
+      title:"คลื่นแรงขึ้น!",
+
+      text:
+        "คลื่นบริเวณชายฝั่งมีพลังงานเพิ่มขึ้น",
+
+      choices:[
+
+        [
+          "🌿 รักษาพืชชายฝั่งและจำกัดการใช้พื้นที่",
+          10
+        ],
+
+        [
+          "🏠 สร้างบ้านเพิ่มใกล้ชายฝั่ง",
+          0
+        ],
+
+        [
+          "🌳 ตัดพืชชายฝั่ง",
+          0
+        ]
+
+      ]
+
+    },
+
+
+    landslide:{
+
+      icon:"⛰️",
+
+      title:"พบรอยร้าวบนลาดเขา!",
+
+      text:
+        "หลังฝนตกหนัก ระบบตรวจพบรอยร้าวและน้ำซึม",
+
+      choices:[
+
+        [
+          "🚨 แจ้งเตือนและหลีกเลี่ยงพื้นที่เสี่ยง",
+          10
+        ],
+
+        [
+          "🔎 เข้าไปตรวจรอยร้าวใกล้ ๆ",
+          2
+        ],
+
+        [
+          "🏃 วิ่งขึ้นไปบนลาดเขา",
+          0
+        ]
+
+      ]
+
+    },
+
+
+    quake:{
+
+      icon:"🌎",
+
+      title:"แรงสั่นเพิ่มขึ้น!",
+
+      text:
+        "อาคารกำลังสั่น นักวิเคราะห์ต้องเลือกการปฏิบัติที่ปลอดภัย",
+
+      choices:[
+
+        [
+          "🛡️ หมอบ ป้องกันศีรษะและคอ และยึดเกาะ",
+          10
+        ],
+
+        [
+          "🪟 ยืนใกล้หน้าต่าง",
+          0
+        ],
+
+        [
+          "🛗 ใช้ลิฟต์",
+          0
+        ]
+
+      ]
+
+    },
+
+
+    tsunami:{
+
+      icon:"🌊",
+
+      title:"ได้รับสัญญาณเตือนสึนามิ!",
+
+      text:
+        "มีการแจ้งเตือนความเสี่ยงสึนามิ แม้ยังมองไม่เห็นคลื่น",
+
+      choices:[
+
+        [
+          "⛰️ ออกจากชายฝั่งไปยังพื้นที่สูง",
+          10
+        ],
+
+        [
+          "🌊 เดินไปดูทะเล",
+          0
+        ],
+
+        [
+          "📷 ยืนถ่ายคลื่น",
+          0
+        ]
+
+      ]
+
+    }
+
+  };
+
+
+  const event=
+    events[currentLab];
+
+
+  if(!event)return;
+
+
+  $("eventIcon").textContent=
+    event.icon;
+
+  $("eventTitle").textContent=
+    event.title;
+
+  $("eventText").textContent=
+    event.text;
+
+
+  const choices=
+    $("eventChoices");
+
+  choices.innerHTML="";
+
+
+  event.choices.forEach(
+    choice=>{
+
+      const btn=
+        document.createElement("button");
+
+      btn.className=
+        "event-choice";
+
+      btn.textContent=
+        choice[0];
+
+
+      btn.onclick=()=>{
+
+        analystScores.decision+=
+          choice[1];
+
+        $("eventOverlay")
+          .classList
+          .remove("show");
+
+      };
+
+
+      choices.appendChild(btn);
+
+    }
+  );
+
+
+  $("eventOverlay")
+    .classList
+    .add("show");
+
+}
+
+
+/* =====================================================
+EVENT AFTER SECOND EXPERIMENT
+===================================================== */
+
+function maybeEventAfterSave(){
+
+  if(experiments.length===2){
+
+    setTimeout(()=>{
+
+      maybeTriggerEvent();
+
+    },400);
+
+  }
+
+}
+
+
+/* =====================================================
+BUTTON EVENTS
+===================================================== */
+
+$("startGame").onclick=()=>{
+
+  showScreen(
+    "selectScreen"
+  );
+
+};
+
+
+$("homeFromSelect").onclick=()=>{
+
+  showScreen(
+    "startScreen"
+  );
+
+};
+
+
+$("backSelect").onclick=()=>{
+
+  showScreen(
+    "selectScreen"
+  );
+
+};
+
+
+$("backHome").onclick=()=>{
+
+  showScreen(
+    "startScreen"
+  );
+
+};
+
+
+$("startSimulation").onclick=
+  startSimulation;
+
+
+$("saveExperiment").onclick=()=>{
+
+  saveExperiment();
+
+  maybeEventAfterSave();
+
+};
+
+
+$("resetSimulation").onclick=
+  resetSimulation;
+
+
+$("completeLabButton").onclick=
+  completeLab;
+
+
+$("reportMap").onclick=()=>{
+
+  showScreen(
+    "selectScreen"
+  );
+
+};
+
+
+$("reportMap2").onclick=()=>{
+
+  showScreen(
+    "selectScreen"
+  );
+
+};
+
+
+$("repeatLab").onclick=()=>{
+
+  openLab(
+    currentLab
+  );
+
+};
+
+
+$("nextLab").onclick=
+  nextLab;
+
+
+$("finalBack").onclick=()=>{
+
+  showScreen(
+    "selectScreen"
+  );
+
+};
+
+
+$("finalHome").onclick=()=>{
+
+  showScreen(
+    "startScreen"
+  );
+
+};
+
+
+$("finalNext").onclick=
+  nextFinal;
+
+
+$("finalToMap").onclick=()=>{
+
+  showScreen(
+    "selectScreen"
+  );
+
+};
+
+
+document
+  .querySelectorAll(".enter-btn")
+  .forEach(button=>{
+
+    button.type="button";
+
+    let handled=false;
+
+    const enter=event=>{
+      if(handled){
+        handled=false;
+        return;
+      }
+
+      handled=true;
+      if(event) event.preventDefault();
+
+      openLab(button.dataset.lab);
+    };
+
+    /* รองรับทั้ง iPhone/iPad, Android และ PC */
+    button.addEventListener("touchend",enter,{passive:false});
+    button.addEventListener("pointerup",enter);
+    button.addEventListener("click",enter);
+
+  });
+
+
+/* =====================================================
+INITIAL
+===================================================== */
+
+updateMapProgress();
+
+renderHistory();
+
+drawGraph();
+
+</script>
+
+
+
+<style id="mobile-web-router">
+.mobile-lab-link{
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none !important;
+  min-height:48px;
+  width:100%;
+  box-sizing:border-box;
+  position:relative;
+  z-index:10000 !important;
+  pointer-events:auto !important;
+  touch-action:manipulation !important;
+  -webkit-tap-highlight-color:rgba(255,255,255,.15);
+}
+</style>
+<script>
+(function(){
+  function routeFromUrl(){
+    var params = new URLSearchParams(window.location.search);
+    var lab = params.get("lab");
+    if(!lab) return;
+
+    // The real link has already performed navigation. Now use the existing
+    // simulation engine to open that lab.
+    var open = function(){
+      try{
+        var screens = document.querySelectorAll(".screen");
+        screens.forEach(function(s){ s.classList.remove("active"); });
+
+        var labScreen = document.getElementById("labScreen");
+        if(labScreen) labScreen.classList.add("active");
+
+        if(typeof window.openLab === "function"){
+          window.openLab(lab);
+        }
+        window.scrollTo(0,0);
+      }catch(err){
+        console.error("LAB router error:", err);
+      }
+    };
+
+    if(document.readyState === "loading"){
+      document.addEventListener("DOMContentLoaded", function(){ setTimeout(open,0); }, {once:true});
+    }else{
+      setTimeout(open,0);
+    }
+  }
+
+  routeFromUrl();
+})();
+</script>
+
+</body>
+</html>
